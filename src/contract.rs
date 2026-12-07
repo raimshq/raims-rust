@@ -125,7 +125,7 @@ fn validate(value: &Value, schema: &Value, input: bool, depth: usize) -> Result<
                 let withdrawal_response =
                     !input && std::ptr::eq(schema, &contract()["schemas"]["Withdrawal"]);
                 if required.iter().filter_map(Value::as_str).any(|key| {
-                    !values.contains_key(key) && !(withdrawal_response && key == "bank_account")
+                    !(values.contains_key(key) || (withdrawal_response && key == "bank_account"))
                 }) {
                     return Err(fail());
                 }
