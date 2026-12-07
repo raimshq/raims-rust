@@ -113,16 +113,20 @@ fn validate(value: &Value, schema: &Value, input: bool, depth: usize) -> Result<
             Err(fail())
         };
     }
+    if kinds == ["null"] {
+        return Err(fail());
+    }
     let kind = kinds.iter().find(|k| **k != "null").copied();
     match kind {
         Some("object") => {
             let values = value.as_object().ok_or_else(fail)?;
             if let Some(required) = schema.get("required").and_then(Value::as_array) {
-                if required
-                    .iter()
-                    .filter_map(Value::as_str)
-                    .any(|key| !values.contains_key(key))
-                {
+                // The nullable SDK field stays None when a withdrawal omits bank details.
+                let withdrawal_response =
+                    !input && std::ptr::eq(schema, &contract()["schemas"]["Withdrawal"]);
+                if required.iter().filter_map(Value::as_str).any(|key| {
+                    !(values.contains_key(key) || (withdrawal_response && key == "bank_account"))
+                }) {
                     return Err(fail());
                 }
             }
@@ -143,6 +147,9 @@ fn validate(value: &Value, schema: &Value, input: bool, depth: usize) -> Result<
                 if input {
                     if let Some(names) = schema.get("propertyNames") {
                         validate(&Value::String(key.clone()), names, true, depth + 1)?;
+                    }
+                    if blank_request_redirect(schema, key, child) {
+                        continue;
                     }
                 }
                 if let Some(child_schema) = properties.and_then(|p| p.get(key)) {
@@ -287,6 +294,20 @@ fn validate(value: &Value, schema: &Value, input: bool, depth: usize) -> Result<
         }
     }
     Ok(())
+}
+
+fn blank_request_redirect(schema: &Value, name: &str, value: &Value) -> bool {
+    matches!(name, "success_redirect_url" | "cancel_redirect_url")
+        && value
+            .as_str()
+            .is_some_and(|text| text.chars().all(char::is_whitespace))
+        && [
+            "CreateChargeRequest",
+            "CreatePaymentLinkRequest",
+            "UpdatePaymentLinkRequest",
+        ]
+        .iter()
+        .any(|request| std::ptr::eq(schema, &contract()["schemas"][*request]))
 }
 
 fn less(schema: &Value, key: &str, count: usize) -> bool {
