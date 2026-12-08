@@ -22,7 +22,7 @@ SCHEMA_KEYS = {
     "additionalProperties", "minimum", "maximum", "exclusiveMinimum",
     "exclusiveMaximum", "minLength", "maxLength", "minItems", "maxItems",
     "minProperties", "maxProperties", "propertyNames", "pattern", "enum",
-    "const", "anyOf", "oneOf", "allOf", "uniqueItems", "nullable",
+    "const", "anyOf", "oneOf", "allOf", "not", "uniqueItems", "nullable",
     "x-raims-enum-labels", "x-raims-max-utf8-bytes", "contentEncoding", "contentMediaType",
 }
 DOCUMENTATION_KEYS = {
@@ -66,7 +66,7 @@ def resolve(spec, value):
     return value
 
 
-def compact(schema):
+def compact(schema, *, assertion=False):
     if not isinstance(schema, dict):
         raise TypeError("Every schema must be an object.")
     if "allOf" in schema:
@@ -89,8 +89,15 @@ def compact(schema):
             raise ValueError("Invalid dependentRequired object properties.")
     if "anyOf" in schema:
         variants = schema["anyOf"]
-        if not isinstance(variants, list) or len(variants) != 2 or not all(isinstance(part, dict) for part in variants) or sum(part.get("type") == "null" for part in variants) != 1:
-            raise ValueError("Only nullable anyOf schemas are supported.")
+        if not isinstance(variants, list) or len(variants) < 2 or not all(isinstance(part, dict) for part in variants):
+            raise ValueError("anyOf requires at least two schema objects.")
+        if not assertion:
+            concrete = [part for part in variants if part.get("type") != "null"]
+            null_count = len(variants) - len(concrete)
+            nullable_type = null_count == 1 and len(concrete) == 1
+            string_variants = null_count == 1 and len(concrete) > 1 and all(part.get("type") == "string" for part in concrete)
+            if not nullable_type and not string_variants:
+                raise ValueError("anyOf must represent one nullable Rust type.")
     kinds = schema.get("type")
     if isinstance(kinds, list) and (not kinds or len(kinds) != len(set(kinds)) or len([kind for kind in kinds if kind != "null"]) > 1):
         raise ValueError("Only a single schema type with optional null is supported.")
@@ -102,11 +109,13 @@ def compact(schema):
         if key not in SCHEMA_KEYS:
             continue
         if key == "properties":
-            result[key] = {name: compact(child) for name, child in value.items()}
+            result[key] = {name: compact(child, assertion=assertion) for name, child in value.items()}
         elif key in {"items", "propertyNames"} or key == "additionalProperties" and isinstance(value, dict):
-            result[key] = compact(value)
+            result[key] = compact(value, assertion=assertion)
         elif key in {"anyOf", "oneOf", "allOf"}:
-            result[key] = [compact(child) for child in value]
+            result[key] = [compact(child, assertion=assertion) for child in value]
+        elif key == "not":
+            result[key] = compact(value, assertion=True)
         else:
             result[key] = copy.deepcopy(value)
     return result
@@ -308,19 +317,6 @@ def collect_operations(spec, source, schemas):
     if len(operations) != source["operations"] or spec["info"]["version"] != source["api_version"]:
         raise ValueError("The operation count or API version differs from source.json.")
     return operations, reachable(input_roots, schemas), reachable(response_roots, schemas)
-
-
-LEGACY_WEBHOOK_CODES = (
-    "boleto.available", "boleto.issuance_failed", "pix.available", "pix.issuance_failed",
-)
-
-
-def legacy_webhook_constants(constants):
-    for prefix in ("CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_", "WEBHOOK_EVENT_TYPE_CODE_"):
-        for value in LEGACY_WEBHOOK_CODES:
-            symbol = prefix + re.sub(r"[^A-Z0-9]+", "_", value.upper())
-            if symbol not in constants:
-                yield symbol, value
 
 
 def enum_constants(schemas):
@@ -617,9 +613,6 @@ def generate_constants(constants):
         if kind is None:
             raise ValueError("A published enum constant has no Rust representation.")
         lines.append("pub const " + name + ": " + kind + " = " + json.dumps(value) + ";")
-    for name, value in legacy_webhook_constants(constants):
-        lines.extend(['#[deprecated(note = "Historical webhook event code")]',
-                      "pub const " + name + ": &str = " + json.dumps(value) + ";"])
     return "\n".join(lines) + "\n"
 
 
@@ -668,12 +661,15 @@ def expected_outputs():
     raw = (ROOT / "contracts/openapi.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != source["sha256"]:
         raise ValueError("The pinned OpenAPI checksum differs from source.json.")
-    if not re.fullmatch(r"[0-9a-f]{40}", source["revision"]):
+    if not re.fullmatch(r"[0-9a-f]{40}", source.get("revision", "")):
         raise ValueError("The public source must have an immutable Git revision.")
     expected_url = "https://raw.githubusercontent.com/raimshq/openapi/" + source["revision"] + "/latest/openapi.spec3.json"
     if source["repository"] != "https://github.com/raimshq/openapi" or source["url"] != expected_url:
         raise ValueError("The source URL must identify the pinned public contract.")
-    spec = json.loads(raw)
+    return project(json.loads(raw), source)
+
+
+def project(spec, source):
     scheme = spec.get("components", {}).get("securitySchemes", {}).get("BearerAuth", {})
     if scheme.get("type") != "http" or scheme.get("scheme") != "bearer":
         raise ValueError("BearerAuth must remain the public API key bearer scheme.")

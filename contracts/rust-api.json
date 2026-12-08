@@ -7,46 +7,6 @@
   },
   "declarations": [
     {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "# [ deprecated ( note = \"Historical webhook event code\" ) ] pub const CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_AVAILABLE : & str = \"boleto.available\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "# [ deprecated ( note = \"Historical webhook event code\" ) ] pub const CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_ISSUANCE_FAILED : & str = \"boleto.issuance_failed\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "# [ deprecated ( note = \"Historical webhook event code\" ) ] pub const CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_PIX_AVAILABLE : & str = \"pix.available\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "# [ deprecated ( note = \"Historical webhook event code\" ) ] pub const CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_PIX_ISSUANCE_FAILED : & str = \"pix.issuance_failed\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "# [ deprecated ( note = \"Historical webhook event code\" ) ] pub const WEBHOOK_EVENT_TYPE_CODE_BOLETO_AVAILABLE : & str = \"boleto.available\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "# [ deprecated ( note = \"Historical webhook event code\" ) ] pub const WEBHOOK_EVENT_TYPE_CODE_BOLETO_ISSUANCE_FAILED : & str = \"boleto.issuance_failed\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "# [ deprecated ( note = \"Historical webhook event code\" ) ] pub const WEBHOOK_EVENT_TYPE_CODE_PIX_AVAILABLE : & str = \"pix.available\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "# [ deprecated ( note = \"Historical webhook event code\" ) ] pub const WEBHOOK_EVENT_TYPE_CODE_PIX_ISSUANCE_FAILED : & str = \"pix.issuance_failed\""
-    },
-    {
       "scope": "src/client.rs",
       "kind": "struct",
       "declaration": "# [ derive ( Clone ) ] pub struct ApiResponse < T >",
@@ -2020,23 +1980,11 @@
         "pub net_amount_cents : i64",
         "pub status : String",
         "# [ serde ( default ) ] pub failure_reason : Option < WithdrawalFailureReason >",
-        "# [ serde ( default ) ] pub bank_account : Option < WithdrawalBankAccount >",
         "# [ serde ( default ) ] pub pix_destination : Option < WithdrawalPixDestination >",
         "pub requested_at : i64",
         "# [ serde ( default ) ] pub completed_at : Option < i64 >",
         "# [ serde ( default ) ] pub failed_at : Option < i64 >",
         "# [ serde ( default ) ] pub canceled_at : Option < i64 >",
-        "# [ serde ( default , flatten ) ] pub extra_fields : BTreeMap < String , serde_json :: Value >"
-      ]
-    },
-    {
-      "scope": "src/models_generated.rs",
-      "kind": "struct",
-      "declaration": "# [ derive ( Clone , serde :: Serialize ) ] pub struct WithdrawalBankAccount",
-      "fields": [
-        "pub bank_code : String",
-        "# [ serde ( default ) ] pub branch : Option < String >",
-        "# [ serde ( default ) ] pub account_number_masked : Option < String >",
         "# [ serde ( default , flatten ) ] pub extra_fields : BTreeMap < String , serde_json :: Value >"
       ]
     },
@@ -2614,11 +2562,6 @@
       "declaration": "fn deserialize < D : serde :: Deserializer < ' de > > ( deserializer : D ) -> Result < Self , D :: Error >"
     },
     {
-      "scope": "src/models_generated.rs :: impl < ' de > serde :: Deserialize < ' de > for WithdrawalBankAccount",
-      "kind": "fn",
-      "declaration": "fn deserialize < D : serde :: Deserializer < ' de > > ( deserializer : D ) -> Result < Self , D :: Error >"
-    },
-    {
       "scope": "src/models_generated.rs :: impl < ' de > serde :: Deserialize < ' de > for WithdrawalDestination",
       "kind": "fn",
       "declaration": "fn deserialize < D : serde :: Deserializer < ' de > > ( deserializer : D ) -> Result < Self , D :: Error >"
@@ -3125,11 +3068,6 @@
     },
     {
       "scope": "src/models_generated.rs :: impl std :: fmt :: Debug for Withdrawal",
-      "kind": "fn",
-      "declaration": "fn fmt ( & self , f : & mut std :: fmt :: Formatter < ' _ > ) -> std :: fmt :: Result"
-    },
-    {
-      "scope": "src/models_generated.rs :: impl std :: fmt :: Debug for WithdrawalBankAccount",
       "kind": "fn",
       "declaration": "fn fmt ( & self , f : & mut std :: fmt :: Formatter < ' _ > ) -> std :: fmt :: Result"
     },
@@ -3917,11 +3855,6 @@
       "scope": "src/models_generated.rs",
       "kind": "implementation",
       "declaration": "impl < ' de > serde :: Deserialize < ' de > for Withdrawal"
-    },
-    {
-      "scope": "src/models_generated.rs",
-      "kind": "implementation",
-      "declaration": "impl < ' de > serde :: Deserialize < ' de > for WithdrawalBankAccount"
     },
     {
       "scope": "src/models_generated.rs",
@@ -4872,11 +4805,6 @@
       "scope": "src/models_generated.rs",
       "kind": "implementation",
       "declaration": "impl std :: fmt :: Debug for Withdrawal"
-    },
-    {
-      "scope": "src/models_generated.rs",
-      "kind": "implementation",
-      "declaration": "impl std :: fmt :: Debug for WithdrawalBankAccount"
     },
     {
       "scope": "src/models_generated.rs",
@@ -5846,36 +5774,6 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
-      "declaration": "pub const BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD : & str = \"credit_card\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT : & str = \"debit\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX : & str = \"pix\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const BOLETO_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION : & str = \"production\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const BOLETO_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX : & str = \"sandbox\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
       "declaration": "pub const BOLETO_COMPENSATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
     },
     {
@@ -5902,36 +5800,6 @@
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
       "declaration": "pub const BOLETO_COMPENSATED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX : & str = \"sandbox\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD : & str = \"credit_card\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT : & str = \"debit\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX : & str = \"pix\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION : & str = \"production\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX : & str = \"sandbox\""
     },
     {
       "scope": "src/enum_values_generated.rs",
@@ -7196,66 +7064,6 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
-      "declaration": "pub const PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD : & str = \"credit_card\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT : & str = \"debit\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX : & str = \"pix\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const PIX_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION : & str = \"production\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const PIX_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX : & str = \"sandbox\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD : & str = \"credit_card\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT : & str = \"debit\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX : & str = \"pix\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION : & str = \"production\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX : & str = \"sandbox\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
       "declaration": "pub const PIX_REFUND_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
     },
     {
@@ -7679,6 +7487,201 @@
       "declaration": "pub const UPDATE_PAYMENT_LINK_REQUEST_PAYMENT_METHOD_TYPES_ITEM_PIX : i64 = 1"
     },
     {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_ACCOUNT_RESTORED : & str = \"account.restored\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BALANCE_HOLD_CREATED : & str = \"balance.hold.created\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BALANCE_HOLD_RELEASED : & str = \"balance.hold.released\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_COMPENSATED : & str = \"boleto.compensated\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_OVERPAYMENT_RECEIVED : & str = \"boleto.overpayment_received\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_PARTIAL_SETTLEMENT_DETECTED : & str = \"boleto.partial_settlement_detected\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_CANCELED : & str = \"charge.canceled\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_CREATED : & str = \"charge.created\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_EXPIRED : & str = \"charge.expired\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_FAILED : & str = \"charge.failed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_FULLY_REFUNDED : & str = \"charge.fully_refunded\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_PAID : & str = \"charge.paid\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_PARTIALLY_REFUNDED : & str = \"charge.partially_refunded\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_PAYMENT_INSTRUCTIONS_AVAILABLE : & str = \"charge.payment_instructions_available\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_PAYMENT_INSTRUCTIONS_FAILED : & str = \"charge.payment_instructions_failed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_UPDATED : & str = \"charge.updated\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CUSTOMER_CREATED : & str = \"customer.created\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CUSTOMER_DELETED : & str = \"customer.deleted\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CUSTOMER_UPDATED : & str = \"customer.updated\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_DISPUTE_CLOSED : & str = \"dispute.closed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_DISPUTE_FUNDS_DEBITED : & str = \"dispute.funds_debited\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_DISPUTE_OPENED : & str = \"dispute.opened\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_DISPUTE_UPDATED : & str = \"dispute.updated\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_PAYMENT_LINK_CREATED : & str = \"payment_link.created\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_PAYMENT_LINK_UPDATED : & str = \"payment_link.updated\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_PIX_REFUND_RECEIVED : & str = \"pix_refund.received\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_ACCEPTED : & str = \"refund.accepted\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_COMPLETED : & str = \"refund.completed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_FAILED : & str = \"refund.failed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_RECONCILIATION_REQUIRED : & str = \"refund.reconciliation_required\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_REQUESTED : & str = \"refund.requested\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_STATEMENT_CREATED : & str = \"statement.created\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_TED_RECEIVED : & str = \"ted.received\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_ACCEPTED : & str = \"withdrawal.accepted\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED : & str = \"withdrawal.automatic_settings_changed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_COMPLETED : & str = \"withdrawal.completed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_DESTINATION_CHANGED : & str = \"withdrawal.destination_changed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_FAILED : & str = \"withdrawal.failed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_REQUESTED : & str = \"withdrawal.requested\""
+    },
+    {
       "scope": "src/lib.rs",
       "kind": "const",
       "declaration": "pub const VERSION : & str = env ! ( \"CARGO_PKG_VERSION\" )"
@@ -8041,21 +8044,6 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
-      "declaration": "pub const WITHDRAWAL_DESTINATION_KEY_TYPE_EMAIL : & str = \"EMAIL\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const WITHDRAWAL_DESTINATION_KEY_TYPE_EVP : & str = \"EVP\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const WITHDRAWAL_DESTINATION_KEY_TYPE_PHONE : & str = \"PHONE\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
       "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
     },
     {
@@ -8081,22 +8069,12 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
-      "declaration": "pub const WITHDRAWAL_FAILURE_REASON_CODE_BANK_ACCOUNT_UNAVAILABLE : & str = \"BANK_ACCOUNT_UNAVAILABLE\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
       "declaration": "pub const WITHDRAWAL_FAILURE_REASON_CODE_BANK_PROCESSING_FAILURE : & str = \"BANK_PROCESSING_FAILURE\""
     },
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
       "declaration": "pub const WITHDRAWAL_FAILURE_REASON_CODE_BANK_TIMEOUT : & str = \"BANK_TIMEOUT\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const WITHDRAWAL_FAILURE_REASON_CODE_BANK_UNSUPPORTED : & str = \"BANK_UNSUPPORTED\""
     },
     {
       "scope": "src/enum_values_generated.rs",
@@ -8126,12 +8104,7 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
-      "declaration": "pub const WITHDRAWAL_FAILURE_REASON_CODE_INVALID_ACCOUNT_TYPE : & str = \"INVALID_ACCOUNT_TYPE\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const WITHDRAWAL_FAILURE_REASON_CODE_INVALID_BANK_ACCOUNT : & str = \"INVALID_BANK_ACCOUNT\""
+      "declaration": "pub const WITHDRAWAL_FAILURE_REASON_CODE_INVALID_PIX_DESTINATION : & str = \"INVALID_PIX_DESTINATION\""
     },
     {
       "scope": "src/enum_values_generated.rs",
@@ -8157,21 +8130,6 @@
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
       "declaration": "pub const WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_CNPJ : & str = \"CNPJ\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_EMAIL : & str = \"EMAIL\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_EVP : & str = \"EVP\""
-    },
-    {
-      "scope": "src/enum_values_generated.rs",
-      "kind": "const",
-      "declaration": "pub const WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_PHONE : & str = \"PHONE\""
     },
     {
       "scope": "src/enum_values_generated.rs",
@@ -8671,7 +8629,6 @@
       "raims::models::WebhookSecretRotation",
       "raims::models::WebhookTestAccepted",
       "raims::models::Withdrawal",
-      "raims::models::WithdrawalBankAccount",
       "raims::models::WithdrawalDestination",
       "raims::models::WithdrawalDestinationListPage",
       "raims::models::WithdrawalDestinationListResponse",

@@ -1,13 +1,12 @@
 {
   "source": {
-    "repository": "https://github.com/raimshq/openapi",
-    "revision": "355167fd10db87fb00dc18384b5cccb852326f4c",
-    "url": "https://raw.githubusercontent.com/raimshq/openapi/355167fd10db87fb00dc18384b5cccb852326f4c/latest/openapi.spec3.json",
-    "sha256": "907609f20b18d9b08d6c748901fb6488b7a386417261e8fef5e99348834fb7f7",
+    "kind": "local-contract-candidate",
+    "repository": "local-contract-candidate",
+    "revision": "local-contract-candidate",
+    "url": "file:///T:/TrabalhoTemporario/Raims/pix-sdk-rust-java-dotnet-refresh-juzbuh1p/candidate.openapi.json",
+    "sha256": "5def91da53c7f6415c77a93b95d33c3a9a01e6cc026e5f65d6914ccb2c9f2f7b",
     "api_version": "1.0.0",
-    "operations": 78,
-    "api_revision": "3abc05ce76081586546d30c6349366f698d20468",
-    "api_deployment": "45549739992/1"
+    "operations": 78
   },
   "services": {
     "accounts": {
@@ -2243,7 +2242,49 @@
         },
         "event_type": {
           "type": "string",
-          "maxLength": 100
+          "maxLength": 100,
+          "enum": [
+            "charge.created",
+            "charge.updated",
+            "charge.paid",
+            "charge.expired",
+            "charge.canceled",
+            "charge.failed",
+            "refund.requested",
+            "refund.completed",
+            "refund.failed",
+            "webhook.test",
+            "withdrawal.requested",
+            "withdrawal.completed",
+            "withdrawal.failed",
+            "dispute.opened",
+            "dispute.updated",
+            "dispute.closed",
+            "dispute.funds_debited",
+            "balance.hold.created",
+            "balance.hold.released",
+            "statement.created",
+            "ted.received",
+            "pix_refund.received",
+            "boleto.compensated",
+            "payment_link.created",
+            "payment_link.updated",
+            "refund.accepted",
+            "account.restored",
+            "customer.created",
+            "customer.updated",
+            "customer.deleted",
+            "withdrawal.accepted",
+            "charge.fully_refunded",
+            "charge.partially_refunded",
+            "withdrawal.destination_changed",
+            "boleto.overpayment_received",
+            "refund.reconciliation_required",
+            "boleto.partial_settlement_detected",
+            "withdrawal.automatic_settings_changed",
+            "charge.payment_instructions_available",
+            "charge.payment_instructions_failed"
+          ]
         },
         "event_id": {
           "type": "string",
@@ -2299,7 +2340,49 @@
           },
           "event_type": {
             "type": "string",
-            "maxLength": 100
+            "maxLength": 100,
+            "enum": [
+              "charge.created",
+              "charge.updated",
+              "charge.paid",
+              "charge.expired",
+              "charge.canceled",
+              "charge.failed",
+              "refund.requested",
+              "refund.completed",
+              "refund.failed",
+              "webhook.test",
+              "withdrawal.requested",
+              "withdrawal.completed",
+              "withdrawal.failed",
+              "dispute.opened",
+              "dispute.updated",
+              "dispute.closed",
+              "dispute.funds_debited",
+              "balance.hold.created",
+              "balance.hold.released",
+              "statement.created",
+              "ted.received",
+              "pix_refund.received",
+              "boleto.compensated",
+              "payment_link.created",
+              "payment_link.updated",
+              "refund.accepted",
+              "account.restored",
+              "customer.created",
+              "customer.updated",
+              "customer.deleted",
+              "withdrawal.accepted",
+              "charge.fully_refunded",
+              "charge.partially_refunded",
+              "withdrawal.destination_changed",
+              "boleto.overpayment_received",
+              "refund.reconciliation_required",
+              "boleto.partial_settlement_detected",
+              "withdrawal.automatic_settings_changed",
+              "charge.payment_instructions_available",
+              "charge.payment_instructions_failed"
+            ]
           },
           "event_id": {
             "type": "string",
@@ -2556,7 +2639,49 @@
         },
         "event_type": {
           "type": "string",
-          "maxLength": 100
+          "maxLength": 100,
+          "enum": [
+            "charge.created",
+            "charge.updated",
+            "charge.paid",
+            "charge.expired",
+            "charge.canceled",
+            "charge.failed",
+            "refund.requested",
+            "refund.completed",
+            "refund.failed",
+            "webhook.test",
+            "withdrawal.requested",
+            "withdrawal.completed",
+            "withdrawal.failed",
+            "dispute.opened",
+            "dispute.updated",
+            "dispute.closed",
+            "dispute.funds_debited",
+            "balance.hold.created",
+            "balance.hold.released",
+            "statement.created",
+            "ted.received",
+            "pix_refund.received",
+            "boleto.compensated",
+            "payment_link.created",
+            "payment_link.updated",
+            "refund.accepted",
+            "account.restored",
+            "customer.created",
+            "customer.updated",
+            "customer.deleted",
+            "withdrawal.accepted",
+            "charge.fully_refunded",
+            "charge.partially_refunded",
+            "withdrawal.destination_changed",
+            "boleto.overpayment_received",
+            "refund.reconciliation_required",
+            "boleto.partial_settlement_detected",
+            "withdrawal.automatic_settings_changed",
+            "charge.payment_instructions_available",
+            "charge.payment_instructions_failed"
+          ]
         },
         "resource_id": {
           "type": "string",
@@ -2595,7 +2720,49 @@
           },
           "event_type": {
             "type": "string",
-            "maxLength": 100
+            "maxLength": 100,
+            "enum": [
+              "charge.created",
+              "charge.updated",
+              "charge.paid",
+              "charge.expired",
+              "charge.canceled",
+              "charge.failed",
+              "refund.requested",
+              "refund.completed",
+              "refund.failed",
+              "webhook.test",
+              "withdrawal.requested",
+              "withdrawal.completed",
+              "withdrawal.failed",
+              "dispute.opened",
+              "dispute.updated",
+              "dispute.closed",
+              "dispute.funds_debited",
+              "balance.hold.created",
+              "balance.hold.released",
+              "statement.created",
+              "ted.received",
+              "pix_refund.received",
+              "boleto.compensated",
+              "payment_link.created",
+              "payment_link.updated",
+              "refund.accepted",
+              "account.restored",
+              "customer.created",
+              "customer.updated",
+              "customer.deleted",
+              "withdrawal.accepted",
+              "charge.fully_refunded",
+              "charge.partially_refunded",
+              "withdrawal.destination_changed",
+              "boleto.overpayment_received",
+              "refund.reconciliation_required",
+              "boleto.partial_settlement_detected",
+              "withdrawal.automatic_settings_changed",
+              "charge.payment_instructions_available",
+              "charge.payment_instructions_failed"
+            ]
           },
           "resource_id": {
             "type": "string",
@@ -4010,142 +4177,6 @@
         "data"
       ]
     },
-    "PixAvailableWebhookEvent": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "type": {
-          "type": "string",
-          "const": "pix.available"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "environment": {
-          "type": "string",
-          "enum": [
-            "sandbox",
-            "production"
-          ]
-        },
-        "data": {
-          "$ref": "#/components/schemas/PixAvailableWebhookEventData"
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "created_at",
-        "environment",
-        "data"
-      ]
-    },
-    "PixIssuanceFailedWebhookEvent": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "type": {
-          "type": "string",
-          "const": "pix.issuance_failed"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "environment": {
-          "type": "string",
-          "enum": [
-            "sandbox",
-            "production"
-          ]
-        },
-        "data": {
-          "$ref": "#/components/schemas/PixIssuanceFailedWebhookEventData"
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "created_at",
-        "environment",
-        "data"
-      ]
-    },
-    "BoletoAvailableWebhookEvent": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "type": {
-          "type": "string",
-          "const": "boleto.available"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "environment": {
-          "type": "string",
-          "enum": [
-            "sandbox",
-            "production"
-          ]
-        },
-        "data": {
-          "$ref": "#/components/schemas/BoletoAvailableWebhookEventData"
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "created_at",
-        "environment",
-        "data"
-      ]
-    },
-    "BoletoIssuanceFailedWebhookEvent": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "type": {
-          "type": "string",
-          "const": "boleto.issuance_failed"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "environment": {
-          "type": "string",
-          "enum": [
-            "sandbox",
-            "production"
-          ]
-        },
-        "data": {
-          "$ref": "#/components/schemas/BoletoIssuanceFailedWebhookEventData"
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "created_at",
-        "environment",
-        "data"
-      ]
-    },
     "BoletoCompensatedWebhookEvent": {
       "type": "object",
       "properties": {
@@ -5082,16 +5113,40 @@
             "string",
             "null"
           ],
-          "maxLength": 2048,
-          "format": "uri"
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          ]
         },
         "cancel_redirect_url": {
           "type": [
             "string",
             "null"
           ],
-          "maxLength": 2048,
-          "format": "uri"
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          ]
         },
         "payment_method_types": {
           "type": [
@@ -5140,6 +5195,22 @@
             "pattern": "^[A-Za-z0-9_.-]+$"
           },
           "x-raims-max-utf8-bytes": 8192
+        }
+      },
+      "not": {
+        "required": [
+          "payment_method_types",
+          "payment_method"
+        ],
+        "properties": {
+          "payment_method_types": {
+            "type": "array"
+          },
+          "payment_method": {
+            "not": {
+              "const": 0
+            }
+          }
         }
       }
     },
@@ -6831,16 +6902,40 @@
             "string",
             "null"
           ],
-          "maxLength": 2048,
-          "format": "uri"
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          ]
         },
         "cancel_redirect_url": {
           "type": [
             "string",
             "null"
           ],
-          "maxLength": 2048,
-          "format": "uri"
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          ]
         },
         "payment_method_types": {
           "type": [
@@ -7084,16 +7179,40 @@
             "string",
             "null"
           ],
-          "maxLength": 2048,
-          "format": "uri"
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          ]
         },
         "cancel_redirect_url": {
           "type": [
             "string",
             "null"
           ],
-          "maxLength": 2048,
-          "format": "uri"
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          ]
         },
         "clear_success_redirect_url": {
           "type": "boolean"
@@ -7121,6 +7240,46 @@
           "maxItems": 2,
           "uniqueItems": true
         }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "success_redirect_url",
+              "clear_success_redirect_url"
+            ],
+            "properties": {
+              "success_redirect_url": {
+                "type": "string",
+                "not": {
+                  "type": "string",
+                  "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+                }
+              },
+              "clear_success_redirect_url": {
+                "const": true
+              }
+            }
+          },
+          {
+            "required": [
+              "cancel_redirect_url",
+              "clear_cancel_redirect_url"
+            ],
+            "properties": {
+              "cancel_redirect_url": {
+                "type": "string",
+                "not": {
+                  "type": "string",
+                  "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+                }
+              },
+              "clear_cancel_redirect_url": {
+                "const": true
+              }
+            }
+          }
+        ]
       }
     },
     "ChargeScenarioRequest": {
@@ -8332,7 +8491,48 @@
         "events": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "charge.created",
+              "charge.paid",
+              "charge.canceled",
+              "charge.failed",
+              "refund.requested",
+              "refund.completed",
+              "refund.failed",
+              "charge.updated",
+              "charge.expired",
+              "withdrawal.requested",
+              "withdrawal.completed",
+              "withdrawal.failed",
+              "dispute.opened",
+              "dispute.updated",
+              "dispute.closed",
+              "dispute.funds_debited",
+              "balance.hold.created",
+              "balance.hold.released",
+              "statement.created",
+              "ted.received",
+              "pix_refund.received",
+              "charge.payment_instructions_available",
+              "charge.payment_instructions_failed",
+              "boleto.compensated",
+              "payment_link.created",
+              "payment_link.updated",
+              "refund.accepted",
+              "account.restored",
+              "customer.created",
+              "customer.updated",
+              "customer.deleted",
+              "withdrawal.accepted",
+              "charge.fully_refunded",
+              "charge.partially_refunded",
+              "withdrawal.destination_changed",
+              "boleto.overpayment_received",
+              "refund.reconciliation_required",
+              "boleto.partial_settlement_detected",
+              "withdrawal.automatic_settings_changed"
+            ]
           },
           "minItems": 1,
           "x-raims-webhook-event-environments": {
@@ -8478,7 +8678,8 @@
         "is_active": {
           "type": "boolean"
         }
-      }
+      },
+      "minProperties": 1
     },
     "RotateWebhookSecretRequest": {
       "type": "object",
@@ -8559,10 +8760,7 @@
         "key_type": {
           "type": "string",
           "enum": [
-            "CNPJ",
-            "EVP",
-            "PHONE",
-            "EMAIL"
+            "CNPJ"
           ]
         },
         "key_masked": {
@@ -8684,7 +8882,6 @@
         "net_amount_cents",
         "status",
         "failure_reason",
-        "bank_account",
         "pix_destination",
         "requested_at",
         "completed_at",
@@ -8726,16 +8923,6 @@
           "anyOf": [
             {
               "$ref": "#/components/schemas/WithdrawalFailureReason"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "bank_account": {
-          "anyOf": [
-            {
-              "$ref": "#/components/schemas/WithdrawalBankAccount"
             },
             {
               "type": "null"
@@ -9978,10 +10165,7 @@
         "code": {
           "type": "string",
           "enum": [
-            "INVALID_BANK_ACCOUNT",
-            "BANK_ACCOUNT_UNAVAILABLE",
-            "BANK_UNSUPPORTED",
-            "INVALID_ACCOUNT_TYPE",
+            "INVALID_PIX_DESTINATION",
             "INSUFFICIENT_BALANCE",
             "BLOCKED_BALANCE",
             "BELOW_MINIMUM_WITHDRAWAL",
@@ -10001,32 +10185,6 @@
         }
       }
     },
-    "WithdrawalBankAccount": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "bank_code",
-        "branch",
-        "account_number_masked"
-      ],
-      "properties": {
-        "bank_code": {
-          "type": "string"
-        },
-        "branch": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "account_number_masked": {
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      }
-    },
     "WithdrawalPixDestination": {
       "type": "object",
       "additionalProperties": false,
@@ -10040,10 +10198,7 @@
         "key_type": {
           "type": "string",
           "enum": [
-            "CNPJ",
-            "EVP",
-            "PHONE",
-            "EMAIL"
+            "CNPJ"
           ]
         },
         "key_masked": {
@@ -10875,110 +11030,6 @@
         "id": {
           "type": "string",
           "pattern": "^st_[A-Za-z0-9]+$"
-        },
-        "payment_method": {
-          "type": "string",
-          "enum": [
-            "pix",
-            "boleto",
-            "credit_card",
-            "debit"
-          ]
-        }
-      },
-      "required": [
-        "object",
-        "id"
-      ]
-    },
-    "PixAvailableWebhookEventData": {
-      "type": "object",
-      "properties": {
-        "object": {
-          "type": "string",
-          "const": "charge"
-        },
-        "id": {
-          "type": "string",
-          "pattern": "^ch_[A-Za-z0-9]+$"
-        },
-        "payment_method": {
-          "type": "string",
-          "enum": [
-            "pix",
-            "boleto",
-            "credit_card",
-            "debit"
-          ]
-        }
-      },
-      "required": [
-        "object",
-        "id"
-      ]
-    },
-    "PixIssuanceFailedWebhookEventData": {
-      "type": "object",
-      "properties": {
-        "object": {
-          "type": "string",
-          "const": "charge"
-        },
-        "id": {
-          "type": "string",
-          "pattern": "^ch_[A-Za-z0-9]+$"
-        },
-        "payment_method": {
-          "type": "string",
-          "enum": [
-            "pix",
-            "boleto",
-            "credit_card",
-            "debit"
-          ]
-        }
-      },
-      "required": [
-        "object",
-        "id"
-      ]
-    },
-    "BoletoAvailableWebhookEventData": {
-      "type": "object",
-      "properties": {
-        "object": {
-          "type": "string",
-          "const": "charge"
-        },
-        "id": {
-          "type": "string",
-          "pattern": "^ch_[A-Za-z0-9]+$"
-        },
-        "payment_method": {
-          "type": "string",
-          "enum": [
-            "pix",
-            "boleto",
-            "credit_card",
-            "debit"
-          ]
-        }
-      },
-      "required": [
-        "object",
-        "id"
-      ]
-    },
-    "BoletoIssuanceFailedWebhookEventData": {
-      "type": "object",
-      "properties": {
-        "object": {
-          "type": "string",
-          "const": "charge"
-        },
-        "id": {
-          "type": "string",
-          "pattern": "^ch_[A-Za-z0-9]+$"
         },
         "payment_method": {
           "type": "string",

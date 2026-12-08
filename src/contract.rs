@@ -49,7 +49,7 @@ fn validate(value: &Value, schema: &Value, input: bool, depth: usize) -> Result<
             .strip_prefix("#/components/schemas/")
             .ok_or_else(fail)?;
         let target = contract()["schemas"].get(name).ok_or_else(fail)?;
-        return validate(value, target, input, depth + 1);
+        validate(value, target, input, depth + 1)?;
     }
     if let Some(variants) = schema.get("oneOf").and_then(Value::as_array) {
         let text = value.as_str().ok_or_else(fail)?;
@@ -69,21 +69,23 @@ fn validate(value: &Value, schema: &Value, input: bool, depth: usize) -> Result<
         if matches != 1 {
             return Err(fail());
         }
-        return Ok(());
     }
     if let Some(variants) = schema.get("anyOf").and_then(Value::as_array) {
-        return if variants
+        if !variants
             .iter()
             .any(|variant| validate(value, variant, input, depth + 1).is_ok())
         {
-            Ok(())
-        } else {
-            Err(fail())
-        };
+            return Err(fail());
+        }
     }
     if let Some(parts) = schema.get("allOf").and_then(Value::as_array) {
         for part in parts {
             validate(value, part, input, depth + 1)?;
+        }
+    }
+    if let Some(excluded) = schema.get("not") {
+        if validate(value, excluded, input, depth + 1).is_ok() {
+            return Err(fail());
         }
     }
     if schema.get("const").is_some_and(|v| v != value) {
@@ -116,17 +118,20 @@ fn validate(value: &Value, schema: &Value, input: bool, depth: usize) -> Result<
     if kinds == ["null"] {
         return Err(fail());
     }
-    let kind = kinds.iter().find(|k| **k != "null").copied();
+    let kind = kinds
+        .iter()
+        .find(|k| **k != "null")
+        .copied()
+        .or_else(|| value.is_object().then_some("object"));
     match kind {
         Some("object") => {
             let values = value.as_object().ok_or_else(fail)?;
             if let Some(required) = schema.get("required").and_then(Value::as_array) {
-                // The nullable SDK field stays None when a withdrawal omits bank details.
-                let withdrawal_response =
-                    !input && std::ptr::eq(schema, &contract()["schemas"]["Withdrawal"]);
-                if required.iter().filter_map(Value::as_str).any(|key| {
-                    !(values.contains_key(key) || (withdrawal_response && key == "bank_account"))
-                }) {
+                if required
+                    .iter()
+                    .filter_map(Value::as_str)
+                    .any(|key| !values.contains_key(key))
+                {
                     return Err(fail());
                 }
             }
@@ -147,9 +152,6 @@ fn validate(value: &Value, schema: &Value, input: bool, depth: usize) -> Result<
                 if input {
                     if let Some(names) = schema.get("propertyNames") {
                         validate(&Value::String(key.clone()), names, true, depth + 1)?;
-                    }
-                    if blank_request_redirect(schema, key, child) {
-                        continue;
                     }
                 }
                 if let Some(child_schema) = properties.and_then(|p| p.get(key)) {
@@ -294,20 +296,6 @@ fn validate(value: &Value, schema: &Value, input: bool, depth: usize) -> Result<
         }
     }
     Ok(())
-}
-
-fn blank_request_redirect(schema: &Value, name: &str, value: &Value) -> bool {
-    matches!(name, "success_redirect_url" | "cancel_redirect_url")
-        && value
-            .as_str()
-            .is_some_and(|text| text.chars().all(char::is_whitespace))
-        && [
-            "CreateChargeRequest",
-            "CreatePaymentLinkRequest",
-            "UpdatePaymentLinkRequest",
-        ]
-        .iter()
-        .any(|request| std::ptr::eq(schema, &contract()["schemas"][*request]))
 }
 
 fn less(schema: &Value, key: &str, count: usize) -> bool {

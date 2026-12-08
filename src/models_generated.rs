@@ -7887,8 +7887,6 @@ pub struct Withdrawal {
     #[serde(default)]
     pub failure_reason: Option<WithdrawalFailureReason>,
     #[serde(default)]
-    pub bank_account: Option<WithdrawalBankAccount>,
-    #[serde(default)]
     pub pix_destination: Option<WithdrawalPixDestination>,
     pub requested_at: i64,
     #[serde(default)]
@@ -7925,12 +7923,11 @@ impl<'de> serde::Deserialize<'de> for Withdrawal {
                 let mut field_3: Option<i64> = None;
                 let mut field_4: Option<String> = None;
                 let mut field_5: Option<Option<WithdrawalFailureReason>> = None;
-                let mut field_6: Option<Option<WithdrawalBankAccount>> = None;
-                let mut field_7: Option<Option<WithdrawalPixDestination>> = None;
-                let mut field_8: Option<i64> = None;
+                let mut field_6: Option<Option<WithdrawalPixDestination>> = None;
+                let mut field_7: Option<i64> = None;
+                let mut field_8: Option<Option<i64>> = None;
                 let mut field_9: Option<Option<i64>> = None;
                 let mut field_10: Option<Option<i64>> = None;
-                let mut field_11: Option<Option<i64>> = None;
                 let mut extra_fields = BTreeMap::new();
                 while let Some(key) = map.next_key::<String>()? {
                     match key.as_str() {
@@ -7970,41 +7967,35 @@ impl<'de> serde::Deserialize<'de> for Withdrawal {
                             }
                             field_5 = Some(map.next_value()?);
                         }
-                        "bank_account" => {
+                        "pix_destination" => {
                             if field_6.is_some() {
-                                return Err(serde::de::Error::duplicate_field("bank_account"));
+                                return Err(serde::de::Error::duplicate_field("pix_destination"));
                             }
                             field_6 = Some(map.next_value()?);
                         }
-                        "pix_destination" => {
+                        "requested_at" => {
                             if field_7.is_some() {
-                                return Err(serde::de::Error::duplicate_field("pix_destination"));
+                                return Err(serde::de::Error::duplicate_field("requested_at"));
                             }
                             field_7 = Some(map.next_value()?);
                         }
-                        "requested_at" => {
+                        "completed_at" => {
                             if field_8.is_some() {
-                                return Err(serde::de::Error::duplicate_field("requested_at"));
+                                return Err(serde::de::Error::duplicate_field("completed_at"));
                             }
                             field_8 = Some(map.next_value()?);
                         }
-                        "completed_at" => {
+                        "failed_at" => {
                             if field_9.is_some() {
-                                return Err(serde::de::Error::duplicate_field("completed_at"));
+                                return Err(serde::de::Error::duplicate_field("failed_at"));
                             }
                             field_9 = Some(map.next_value()?);
                         }
-                        "failed_at" => {
-                            if field_10.is_some() {
-                                return Err(serde::de::Error::duplicate_field("failed_at"));
-                            }
-                            field_10 = Some(map.next_value()?);
-                        }
                         "canceled_at" => {
-                            if field_11.is_some() {
+                            if field_10.is_some() {
                                 return Err(serde::de::Error::duplicate_field("canceled_at"));
                             }
-                            field_11 = Some(map.next_value()?);
+                            field_10 = Some(map.next_value()?);
                         }
                         _ => {
                             extra_fields.insert(key, map.next_value::<serde_json::Value>()?);
@@ -8026,87 +8017,13 @@ impl<'de> serde::Deserialize<'de> for Withdrawal {
                     status: field_4
                         .ok_or_else(|| <M::Error as serde::de::Error>::missing_field("status"))?,
                     failure_reason: field_5.unwrap_or_default(),
-                    bank_account: field_6.unwrap_or_default(),
-                    pix_destination: field_7.unwrap_or_default(),
-                    requested_at: field_8.ok_or_else(|| {
+                    pix_destination: field_6.unwrap_or_default(),
+                    requested_at: field_7.ok_or_else(|| {
                         <M::Error as serde::de::Error>::missing_field("requested_at")
                     })?,
-                    completed_at: field_9.unwrap_or_default(),
-                    failed_at: field_10.unwrap_or_default(),
-                    canceled_at: field_11.unwrap_or_default(),
-                    extra_fields,
-                })
-            }
-        }
-        deserializer.deserialize_map(ResponseVisitor)
-    }
-}
-#[derive(Clone, serde::Serialize)]
-pub struct WithdrawalBankAccount {
-    pub bank_code: String,
-    #[serde(default)]
-    pub branch: Option<String>,
-    #[serde(default)]
-    pub account_number_masked: Option<String>,
-    #[serde(default, flatten)]
-    pub extra_fields: BTreeMap<String, serde_json::Value>,
-}
-
-impl std::fmt::Debug for WithdrawalBankAccount {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("WithdrawalBankAccount { .. }")
-    }
-}
-
-impl<'de> serde::Deserialize<'de> for WithdrawalBankAccount {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        struct ResponseVisitor;
-        impl<'de> serde::de::Visitor<'de> for ResponseVisitor {
-            type Value = WithdrawalBankAccount;
-            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-                formatter.write_str("a response object")
-            }
-            fn visit_map<M: serde::de::MapAccess<'de>>(
-                self,
-                mut map: M,
-            ) -> Result<Self::Value, M::Error> {
-                let mut field_0: Option<String> = None;
-                let mut field_1: Option<Option<String>> = None;
-                let mut field_2: Option<Option<String>> = None;
-                let mut extra_fields = BTreeMap::new();
-                while let Some(key) = map.next_key::<String>()? {
-                    match key.as_str() {
-                        "bank_code" => {
-                            if field_0.is_some() {
-                                return Err(serde::de::Error::duplicate_field("bank_code"));
-                            }
-                            field_0 = Some(map.next_value()?);
-                        }
-                        "branch" => {
-                            if field_1.is_some() {
-                                return Err(serde::de::Error::duplicate_field("branch"));
-                            }
-                            field_1 = Some(map.next_value()?);
-                        }
-                        "account_number_masked" => {
-                            if field_2.is_some() {
-                                return Err(serde::de::Error::duplicate_field(
-                                    "account_number_masked",
-                                ));
-                            }
-                            field_2 = Some(map.next_value()?);
-                        }
-                        _ => {
-                            extra_fields.insert(key, map.next_value::<serde_json::Value>()?);
-                        }
-                    }
-                }
-                Ok(WithdrawalBankAccount {
-                    bank_code: field_0.ok_or_else(|| {
-                        <M::Error as serde::de::Error>::missing_field("bank_code")
-                    })?,
-                    branch: field_1.unwrap_or_default(),
-                    account_number_masked: field_2.unwrap_or_default(),
+                    completed_at: field_8.unwrap_or_default(),
+                    failed_at: field_9.unwrap_or_default(),
+                    canceled_at: field_10.unwrap_or_default(),
                     extra_fields,
                 })
             }
