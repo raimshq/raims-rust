@@ -5714,6 +5714,16 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
+      "declaration": "pub const ACCOUNT_RESTORED_WEBHOOK_EVENT_DATA_STATUS_ACTIVE : & str = \"active\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const ACCOUNT_RESTORED_WEBHOOK_EVENT_DATA_STATUS_LIMITED : & str = \"limited\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
       "declaration": "pub const BALANCE_FORECAST_PERIOD_LAST_15_DAYS : & str = \"last_15_days\""
     },
     {
@@ -5844,6 +5854,16 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
+      "declaration": "pub const CHARGE_CANCELED_WEBHOOK_EVENT_DATA_CANCELLATION_REASON_BOLETO_WRITTEN_OFF : & str = \"BOLETO_WRITTEN_OFF\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CHARGE_CANCELED_WEBHOOK_EVENT_DATA_CANCELLATION_REASON_MERCHANT_REQUESTED : & str = \"MERCHANT_REQUESTED\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
       "declaration": "pub const CHARGE_CANCELED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
     },
     {
@@ -5900,6 +5920,16 @@
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
       "declaration": "pub const CHARGE_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX : & str = \"pix\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CHARGE_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_TYPES_ITEM_BOLETO : i64 = 2"
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CHARGE_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_TYPES_ITEM_PIX : i64 = 1"
     },
     {
       "scope": "src/enum_values_generated.rs",
@@ -5994,6 +6024,16 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
+      "declaration": "pub const CHARGE_FULLY_REFUNDED_WEBHOOK_EVENT_DATA_REFUND_ORIGIN_MED : & str = \"med\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CHARGE_FULLY_REFUNDED_WEBHOOK_EVENT_DATA_REFUND_ORIGIN_PIX_REFUND : & str = \"pix_refund\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
       "declaration": "pub const CHARGE_FULLY_REFUNDED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION : & str = \"production\""
     },
     {
@@ -6060,6 +6100,16 @@
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
       "declaration": "pub const CHARGE_PARTIALLY_REFUNDED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX : & str = \"pix\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CHARGE_PARTIALLY_REFUNDED_WEBHOOK_EVENT_DATA_REFUND_ORIGIN_MED : & str = \"med\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CHARGE_PARTIALLY_REFUNDED_WEBHOOK_EVENT_DATA_REFUND_ORIGIN_PIX_REFUND : & str = \"pix_refund\""
     },
     {
       "scope": "src/enum_values_generated.rs",
@@ -6295,6 +6345,26 @@
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
       "declaration": "pub const CHARGE_STATISTICS_PERIOD_TODAY : & str = \"today\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CHARGE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_DESCRIPTION : & str = \"description\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CHARGE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_EXTERNAL_REFERENCE : & str = \"external_reference\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CHARGE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_METADATA : & str = \"metadata\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CHARGE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_TITLE : & str = \"title\""
     },
     {
       "scope": "src/enum_values_generated.rs",
@@ -6704,6 +6774,36 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
+      "declaration": "pub const CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_ADDRESS : & str = \"address\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_EMAIL : & str = \"email\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_EXTERNAL_REFERENCE : & str = \"external_reference\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_FULL_NAME : & str = \"full_name\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_METADATA : & str = \"metadata\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_PHONE : & str = \"phone\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
       "declaration": "pub const CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
     },
     {
@@ -6744,6 +6844,31 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
+      "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_INFRACTION_RESULT_AGREED : & str = \"agreed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_INFRACTION_RESULT_DISAGREED : & str = \"disagreed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_OUTCOME_PARTIALLY_ACCEPTED : & str = \"partially_accepted\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_OUTCOME_REJECTED : & str = \"rejected\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_OUTCOME_TOTALLY_ACCEPTED : & str = \"totally_accepted\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
       "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
     },
     {
@@ -6760,6 +6885,41 @@
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
       "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX : & str = \"pix\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_CANCELLED : & str = \"cancelled\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_CLOSED : & str = \"closed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_FAILED : & str = \"failed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_IN_ANALYSIS : & str = \"in_analysis\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_OPEN : & str = \"open\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_REFUND_IN_ANALYSIS : & str = \"refund_in_analysis\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_REJECTED : & str = \"rejected\""
     },
     {
       "scope": "src/enum_values_generated.rs",
@@ -6849,6 +7009,21 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
+      "declaration": "pub const DISPUTE_OPENED_WEBHOOK_EVENT_DATA_OUTCOME_PARTIALLY_ACCEPTED : & str = \"partially_accepted\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_OPENED_WEBHOOK_EVENT_DATA_OUTCOME_REJECTED : & str = \"rejected\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_OPENED_WEBHOOK_EVENT_DATA_OUTCOME_TOTALLY_ACCEPTED : & str = \"totally_accepted\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
       "declaration": "pub const DISPUTE_OPENED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
     },
     {
@@ -6865,6 +7040,41 @@
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
       "declaration": "pub const DISPUTE_OPENED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX : & str = \"pix\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_CANCELLED : & str = \"cancelled\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_CLOSED : & str = \"closed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_FAILED : & str = \"failed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_IN_ANALYSIS : & str = \"in_analysis\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_OPEN : & str = \"open\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_REFUND_IN_ANALYSIS : & str = \"refund_in_analysis\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_REJECTED : & str = \"rejected\""
     },
     {
       "scope": "src/enum_values_generated.rs",
@@ -6919,6 +7129,81 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_ACTION_DUE_AT : & str = \"action_due_at\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_ANALYSIS_DEADLINE_AT : & str = \"analysis_deadline_at\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_CHARGE_ID : & str = \"charge_id\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_INFRACTION_RESULT : & str = \"infraction_result\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_ORIGINAL_END_TO_END_ID : & str = \"original_end_to_end_id\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_OUTCOME : & str = \"outcome\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_REASON_CODE : & str = \"reason_code\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_REFUND_REJECTION_REASON_CODE : & str = \"refund_rejection_reason_code\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_REFUND_REQUEST_DEADLINE_AT : & str = \"refund_request_deadline_at\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_STATUS : & str = \"status\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_INFRACTION_RESULT_AGREED : & str = \"agreed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_INFRACTION_RESULT_DISAGREED : & str = \"disagreed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_OUTCOME_PARTIALLY_ACCEPTED : & str = \"partially_accepted\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_OUTCOME_REJECTED : & str = \"rejected\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_OUTCOME_TOTALLY_ACCEPTED : & str = \"totally_accepted\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
       "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
     },
     {
@@ -6939,6 +7224,41 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_CANCELLED : & str = \"cancelled\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_CLOSED : & str = \"closed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_FAILED : & str = \"failed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_IN_ANALYSIS : & str = \"in_analysis\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_OPEN : & str = \"open\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_REFUND_IN_ANALYSIS : & str = \"refund_in_analysis\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_REJECTED : & str = \"rejected\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
       "declaration": "pub const PAYMENT_LINK_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
     },
     {
@@ -6955,6 +7275,16 @@
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
       "declaration": "pub const PAYMENT_LINK_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX : & str = \"pix\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const PAYMENT_LINK_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_TYPES_ITEM_BOLETO : i64 = 2"
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const PAYMENT_LINK_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_TYPES_ITEM_PIX : i64 = 1"
     },
     {
       "scope": "src/enum_values_generated.rs",
@@ -7034,6 +7364,21 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
+      "declaration": "pub const PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_IS_ACTIVE : & str = \"is_active\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_PAYMENT_METHOD_TYPES : & str = \"payment_method_types\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_SETTINGS : & str = \"settings\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
       "declaration": "pub const PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
     },
     {
@@ -7050,6 +7395,16 @@
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
       "declaration": "pub const PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX : & str = \"pix\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_TYPES_ITEM_BOLETO : i64 = 2"
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_TYPES_ITEM_PIX : i64 = 1"
     },
     {
       "scope": "src/enum_values_generated.rs",
@@ -7345,6 +7700,16 @@
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
       "declaration": "pub const RESOLVE_CHARGE_SCENARIO_REQUEST_OUTCOME_FAILED : & str = \"failed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const STATEMENT_CREATED_WEBHOOK_EVENT_DATA_CREDIT_ORIGIN_PIX_REFUND : & str = \"pix_refund\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const STATEMENT_CREATED_WEBHOOK_EVENT_DATA_CREDIT_ORIGIN_TED : & str = \"ted\""
     },
     {
       "scope": "src/enum_values_generated.rs",
@@ -7979,6 +8344,36 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
+      "declaration": "pub const WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_ENABLED : & str = \"enabled\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_MINIMUM_AMOUNT_CENTS : & str = \"minimum_amount_cents\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_TIME : & str = \"time\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_CHANGE_REASON_DESTINATION_CHANGED : & str = \"destination_changed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_CHANGE_REASON_DESTINATION_INVALIDATED : & str = \"destination_invalidated\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_CHANGE_REASON_DESTINATION_REMOVED : & str = \"destination_removed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
       "declaration": "pub const WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
     },
     {
@@ -8019,6 +8414,21 @@
     {
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
+      "declaration": "pub const WITHDRAWAL_DESTINATION_CHANGED_WEBHOOK_EVENT_DATA_CHANGE_REASON_INVALIDATED : & str = \"invalidated\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_DESTINATION_CHANGED_WEBHOOK_EVENT_DATA_CHANGE_REASON_REMOVED : & str = \"removed\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_DESTINATION_CHANGED_WEBHOOK_EVENT_DATA_CHANGE_REASON_SELECTED : & str = \"selected\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
       "declaration": "pub const WITHDRAWAL_DESTINATION_CHANGED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO : & str = \"boleto\""
     },
     {
@@ -8040,6 +8450,71 @@
       "scope": "src/enum_values_generated.rs",
       "kind": "const",
       "declaration": "pub const WITHDRAWAL_DESTINATION_KEY_TYPE_CNPJ : & str = \"CNPJ\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_ABOVE_MAXIMUM_WITHDRAWAL : & str = \"ABOVE_MAXIMUM_WITHDRAWAL\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_BANK_PROCESSING_FAILURE : & str = \"BANK_PROCESSING_FAILURE\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_BANK_TIMEOUT : & str = \"BANK_TIMEOUT\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_BELOW_MINIMUM_WITHDRAWAL : & str = \"BELOW_MINIMUM_WITHDRAWAL\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_BLOCKED_BALANCE : & str = \"BLOCKED_BALANCE\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_DUPLICATED_REQUEST : & str = \"DUPLICATED_REQUEST\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_INSUFFICIENT_BALANCE : & str = \"INSUFFICIENT_BALANCE\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_INTERNAL_ERROR : & str = \"INTERNAL_ERROR\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_INVALID_PIX_DESTINATION : & str = \"INVALID_PIX_DESTINATION\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_RISK_POLICY_REJECTED : & str = \"RISK_POLICY_REJECTED\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_WITHDRAWAL_FAILURE_REASON_UNAVAILABLE : & str = \"WITHDRAWAL_FAILURE_REASON_UNAVAILABLE\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_WITHDRAWAL_LIMIT_REACHED : & str = \"WITHDRAWAL_LIMIT_REACHED\""
+    },
+    {
+      "scope": "src/enum_values_generated.rs",
+      "kind": "const",
+      "declaration": "pub const WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_WITHDRAWAL_TEMPORARILY_UNAVAILABLE : & str = \"WITHDRAWAL_TEMPORARILY_UNAVAILABLE\""
     },
     {
       "scope": "src/enum_values_generated.rs",

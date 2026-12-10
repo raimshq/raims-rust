@@ -167,12 +167,61 @@ def normalize_schema(schema, suggested, schemas, hoist=False):
     return result
 
 
+def webhook_metadata_schemas(spec):
+    """Keep these published webhook schemas intact when HTTP clients never use them."""
+    known = {
+        "ChargePaidWebhookEvent",
+        "DisputeOpenedWebhookEvent",
+        "DisputeUpdatedWebhookEvent",
+        "DisputeClosedWebhookEvent",
+        "StatementCreatedWebhookEvent",
+        "BoletoCompensatedWebhookEvent",
+        "ChargeFullyRefundedWebhookEvent",
+        "ChargePartiallyRefundedWebhookEvent",
+        "BoletoPartialSettlementDetectedWebhookEvent",
+        "WithdrawalAutomaticSettingsChangedWebhookEvent",
+    }
+
+    def referenced_schemas(root):
+        seen = set()
+        pending = [root]
+        while pending:
+            value = pending.pop()
+            if isinstance(value, list):
+                pending.extend(value)
+            elif isinstance(value, dict):
+                reference = value.get("$ref")
+                if reference is not None and (not isinstance(reference, str) or not reference.startswith("#/")):
+                    raise ValueError("Only local OpenAPI references are supported.")
+                if reference is not None and reference not in seen:
+                    seen.add(reference)
+                    target = spec
+                    for segment in reference[2:].split("/"):
+                        target = target[segment.replace("~1", "/").replace("~0", "~")]
+                    pending.append(target)
+                pending.extend(value.values())
+        prefix = "#/components/schemas/"
+        return {
+            reference[len(prefix):].split("/", 1)[0]
+            for reference in seen
+            if reference.startswith(prefix)
+        }
+
+    used_by_http = known & referenced_schemas(spec["paths"])
+    if used_by_http:
+        raise ValueError("Webhook predicates require HTTP schema support: " + ", ".join(sorted(used_by_http)))
+    return known & referenced_schemas(spec.get("webhooks", {}))
+
+
 def normalized_schemas(spec):
-    schemas = {name: compact(schema) for name, schema in spec["components"]["schemas"].items()}
+    webhook_metadata = webhook_metadata_schemas(spec)
+    schemas = {name: copy.deepcopy(schema) if name in webhook_metadata else compact(schema)
+               for name, schema in spec["components"]["schemas"].items()}
     for name in schemas:
         identifier(name)
     for name in list(schemas):
-        schemas[name] = normalize_schema(schemas[name], name, schemas)
+        if name not in webhook_metadata:
+            schemas[name] = normalize_schema(schemas[name], name, schemas)
     return schemas
 
 
