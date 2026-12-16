@@ -1,13 +1,13 @@
 {
   "source": {
     "repository": "https://github.com/raimshq/openapi",
-    "revision": "2baeeae3fbd0d19bf10afa008ae7c050b5647bcb",
-    "url": "https://raw.githubusercontent.com/raimshq/openapi/2baeeae3fbd0d19bf10afa008ae7c050b5647bcb/latest/openapi.spec3.json",
-    "sha256": "159a93fb2611e79e948afceee261e03b282e1e5007df471e158648061a9cfb8a",
+    "revision": "624ea75ad77456ee88aa13d1ea0794574d359055",
+    "url": "https://raw.githubusercontent.com/raimshq/openapi/624ea75ad77456ee88aa13d1ea0794574d359055/latest/openapi.spec3.json",
+    "sha256": "67a0687f7f69f9908a87ce8c652cd597a10eab676429bd2b1eab1f8ac4ebb476",
     "api_version": "1.0.0",
     "operations": 78,
-    "api_revision": "7615e2d7d0ddb11aa164b26cde300f99f0ec7119",
-    "api_deployment": "48382064457/1"
+    "api_revision": "687ca54c89a9bc0c4024ccfb7e3bbfb10a8215af",
+    "api_deployment": "49723908792/1"
   },
   "services": {
     "accounts": {
@@ -3628,6 +3628,13 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
             },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
+            },
             "due_date": {
               "type": "integer",
               "format": "int64",
@@ -5386,6 +5393,13 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
             },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
+            },
             "due_date": {
               "type": "integer",
               "format": "int64",
@@ -5817,6 +5831,13 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
             },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
+            },
             "due_date": {
               "type": "integer",
               "format": "int64",
@@ -6029,6 +6050,13 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
             },
             "due_date": {
               "type": "integer",
@@ -6292,6 +6320,13 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
             },
             "due_date": {
               "type": "integer",
@@ -6723,7 +6758,18 @@
             "maxLength": 40,
             "pattern": "^[A-Za-z0-9_.-]+$"
           },
-          "x-raims-max-utf8-bytes": 8192
+          "x-raims-max-utf8-bytes": 8192,
+          "properties": {
+            "webhook_order_reference": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$"
+            }
+          }
         }
       }
     },
@@ -6950,7 +6996,18 @@
             "maxLength": 40,
             "pattern": "^[A-Za-z0-9_.-]+$"
           },
-          "x-raims-max-utf8-bytes": 8192
+          "x-raims-max-utf8-bytes": 8192,
+          "properties": {
+            "webhook_order_reference": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$"
+            }
+          }
         }
       },
       "not": {
@@ -7091,6 +7148,18 @@
         }
       },
       "additionalProperties": false
+    },
+    "ForbiddenErrorResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "$ref": "#/components/schemas/ForbiddenError"
+        }
+      }
     },
     "CreateCustomerRequest": {
       "type": "object",
@@ -11084,6 +11153,35 @@
         }
       }
     },
+    "ForbiddenError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "missing_permissions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/FieldError"
+          }
+        }
+      }
+    },
     "CustomerListPage": {
       "type": "object",
       "additionalProperties": false,
@@ -12090,6 +12188,12 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
+        },
         "due_date": {
           "type": "integer",
           "format": "int64",
@@ -12156,7 +12260,17 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
+        },
         "integration_reference_cleared": {
+          "type": "boolean",
+          "const": true
+        },
+        "order_reference_cleared": {
           "type": "boolean",
           "const": true
         },
@@ -12190,7 +12304,17 @@
           "integration_reference",
           "integration_reference_cleared"
         ]
-      }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "order_reference",
+              "order_reference_cleared"
+            ]
+          }
+        }
+      ]
     },
     "ChargeExpiredWebhookEventData": {
       "type": "object",
@@ -12225,6 +12349,12 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
         },
         "due_date": {
           "type": "integer",
@@ -12279,6 +12409,12 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
         },
         "due_date": {
           "type": "integer",
@@ -12345,6 +12481,12 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
+        },
         "due_date": {
           "type": "integer",
           "format": "int64",
@@ -12406,6 +12548,12 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "charge_order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
         }
       },
       "required": [
@@ -12423,6 +12571,9 @@
           "amount_cents"
         ],
         "charge_integration_reference": [
+          "charge_id"
+        ],
+        "charge_order_reference": [
           "charge_id"
         ]
       }
@@ -12489,6 +12640,12 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "charge_order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
+        },
         "financial_at": {
           "type": "integer",
           "format": "int64",
@@ -12542,6 +12699,9 @@
         "charge_integration_reference": [
           "charge_id"
         ],
+        "charge_order_reference": [
+          "charge_id"
+        ],
         "financial_at": [
           "statement_id"
         ],
@@ -12588,6 +12748,12 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "charge_order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
+        },
         "failure_reason_code": {
           "type": "string",
           "enum": [
@@ -12614,6 +12780,9 @@
           "amount_cents"
         ],
         "charge_integration_reference": [
+          "charge_id"
+        ],
+        "charge_order_reference": [
           "charge_id"
         ]
       }
@@ -12991,6 +13160,12 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "charge_order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
+        },
         "hold_statement_id": {
           "type": "string",
           "pattern": "^st_[A-Za-z0-9]+$"
@@ -13049,6 +13224,9 @@
           "debited_amount_cents"
         ],
         "charge_integration_reference": [
+          "charge_id"
+        ],
+        "charge_order_reference": [
           "charge_id"
         ],
         "hold_statement_id": [
@@ -13506,6 +13684,12 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "charge_order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
         }
       },
       "required": [
@@ -13523,6 +13707,9 @@
           "amount_cents"
         ],
         "charge_integration_reference": [
+          "charge_id"
+        ],
+        "charge_order_reference": [
           "charge_id"
         ]
       }
@@ -13842,6 +14029,12 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
+        },
         "due_date": {
           "type": "integer",
           "format": "int64",
@@ -13917,6 +14110,12 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "charge_order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
+        },
         "dispatched_at": {
           "type": "integer",
           "format": "int64",
@@ -13939,6 +14138,9 @@
           "amount_cents"
         ],
         "charge_integration_reference": [
+          "charge_id"
+        ],
+        "charge_order_reference": [
           "charge_id"
         ]
       }
@@ -13980,6 +14182,12 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
         },
         "due_date": {
           "type": "integer",
@@ -14055,6 +14263,12 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120
         },
         "failure_reason_code": {
           "type": "string",

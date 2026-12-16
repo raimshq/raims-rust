@@ -1,6 +1,16 @@
 {
   "locale": "en",
   "translations": {
+    "Acesso restrito para a chave": "Access restricted for this key",
+    "Códigos das permissões que faltam na chave de API para usar o endpoint. Confira quais permissões conceder em Integração / Chaves de API no Dashboard.": "Permission codes the API key needs to use this endpoint. In the Dashboard, go to Integration / API Keys to see which permissions to grant.",
+    "Dados de integração da cobrança, em pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar null ou {} cria a cobrança sem esses dados. Pares com valor null são omitidos. A chave webhook_order_reference segue um formato próprio.": "Charge integration data as key and text pairs. Keys are case-sensitive. Omit this field or send null or {} to create the charge without integration data. Pairs with a null value are omitted. The webhook_order_reference key has its own format.",
+    "Dados de integração da cobrança. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar {} preserva os dados. Envie null no mapa para remover todos os pares ou null em uma chave para remover só essa chave. A chave webhook_order_reference segue um formato próprio.": "Charge integration data. Keys are case-sensitive. Omit this field or send {} to keep the existing data. Send null for the map to remove every pair or null for a key to remove only that key. The webhook_order_reference key has its own format.",
+    "Indica que a edição retirou a referência do pedido antes publicada.": "Indicates that the update cleared the previously published order reference.",
+    "Motivo da desativação do webhook. `manual` indica uma ação do cliente. `continuous_failure` indica que a Raims desativou o webhook automaticamente após falhas contínuas de entrega. O valor é `null` quando o webhook está ativo.": "Reason the webhook was disabled. `manual` means the customer disabled it. `continuous_failure` means Raims automatically disabled the webhook after repeated delivery failures. The value is `null` while the webhook is active.",
+    "Referência do pedido da cobrança vinculada quando o evento foi registrado.": "Order reference for the linked charge at the time the event was recorded.",
+    "Referência do pedido enviada nos webhooks da cobrança. Use um código sem dados pessoais.": "Order reference included in charge webhooks. Use a code that contains no personal data.",
+    "Referência do pedido informada em metadata.webhook_order_reference.": "Order reference supplied in metadata.webhook_order_reference.",
+    "Referência do pedido para webhook inválida": "Invalid order reference for webhooks",
     "Atualizar cobrança existente": "Update an existing charge",
     "Título da cobrança. Omita para manter o título atual; envie null ou texto vazio para removê-lo.": "Charge title. Omit it to keep the current title; send null or empty text to remove it.",
     "Descrição da cobrança. Omita para manter a descrição atual; envie null ou texto vazio para removê-la.": "Charge description. Omit it to keep the current description; send null or empty text to remove it.",
