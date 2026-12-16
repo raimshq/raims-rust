@@ -1449,6 +1449,27 @@
     {
       "scope": "src/models_generated.rs",
       "kind": "struct",
+      "declaration": "# [ derive ( Clone , serde :: Serialize ) ] pub struct ForbiddenError",
+      "fields": [
+        "# [ serde ( default ) ] pub missing_permissions : Option < Vec < String > >",
+        "pub code : String",
+        "pub message : String",
+        "# [ serde ( default ) ] pub details : Option < Vec < FieldError > >",
+        "# [ serde ( default , flatten ) ] pub extra_fields : BTreeMap < String , serde_json :: Value >"
+      ]
+    },
+    {
+      "scope": "src/models_generated.rs",
+      "kind": "struct",
+      "declaration": "# [ derive ( Clone , serde :: Serialize ) ] pub struct ForbiddenErrorResponse",
+      "fields": [
+        "pub error : ForbiddenError",
+        "# [ serde ( default , flatten ) ] pub extra_fields : BTreeMap < String , serde_json :: Value >"
+      ]
+    },
+    {
+      "scope": "src/models_generated.rs",
+      "kind": "struct",
       "declaration": "# [ derive ( Clone , serde :: Serialize ) ] pub struct PaymentLink",
       "fields": [
         "pub id : String",
@@ -2352,6 +2373,16 @@
       "declaration": "fn deserialize < D : serde :: Deserializer < ' de > > ( deserializer : D ) -> Result < Self , D :: Error >"
     },
     {
+      "scope": "src/models_generated.rs :: impl < ' de > serde :: Deserialize < ' de > for ForbiddenError",
+      "kind": "fn",
+      "declaration": "fn deserialize < D : serde :: Deserializer < ' de > > ( deserializer : D ) -> Result < Self , D :: Error >"
+    },
+    {
+      "scope": "src/models_generated.rs :: impl < ' de > serde :: Deserialize < ' de > for ForbiddenErrorResponse",
+      "kind": "fn",
+      "declaration": "fn deserialize < D : serde :: Deserializer < ' de > > ( deserializer : D ) -> Result < Self , D :: Error >"
+    },
+    {
       "scope": "src/models_generated.rs :: impl < ' de > serde :: Deserialize < ' de > for PaymentLink",
       "kind": "fn",
       "declaration": "fn deserialize < D : serde :: Deserializer < ' de > > ( deserializer : D ) -> Result < Self , D :: Error >"
@@ -2858,6 +2889,16 @@
     },
     {
       "scope": "src/models_generated.rs :: impl std :: fmt :: Debug for FinancialDocument",
+      "kind": "fn",
+      "declaration": "fn fmt ( & self , f : & mut std :: fmt :: Formatter < ' _ > ) -> std :: fmt :: Result"
+    },
+    {
+      "scope": "src/models_generated.rs :: impl std :: fmt :: Debug for ForbiddenError",
+      "kind": "fn",
+      "declaration": "fn fmt ( & self , f : & mut std :: fmt :: Formatter < ' _ > ) -> std :: fmt :: Result"
+    },
+    {
+      "scope": "src/models_generated.rs :: impl std :: fmt :: Debug for ForbiddenErrorResponse",
       "kind": "fn",
       "declaration": "fn fmt ( & self , f : & mut std :: fmt :: Formatter < ' _ > ) -> std :: fmt :: Result"
     },
@@ -3649,6 +3690,16 @@
     {
       "scope": "src/models_generated.rs",
       "kind": "implementation",
+      "declaration": "impl < ' de > serde :: Deserialize < ' de > for ForbiddenError"
+    },
+    {
+      "scope": "src/models_generated.rs",
+      "kind": "implementation",
+      "declaration": "impl < ' de > serde :: Deserialize < ' de > for ForbiddenErrorResponse"
+    },
+    {
+      "scope": "src/models_generated.rs",
+      "kind": "implementation",
       "declaration": "impl < ' de > serde :: Deserialize < ' de > for PaymentLink"
     },
     {
@@ -4405,6 +4456,16 @@
       "scope": "src/models_generated.rs",
       "kind": "implementation",
       "declaration": "impl std :: fmt :: Debug for FinancialDocument"
+    },
+    {
+      "scope": "src/models_generated.rs",
+      "kind": "implementation",
+      "declaration": "impl std :: fmt :: Debug for ForbiddenError"
+    },
+    {
+      "scope": "src/models_generated.rs",
+      "kind": "implementation",
+      "declaration": "impl std :: fmt :: Debug for ForbiddenErrorResponse"
     },
     {
       "scope": "src/params_generated.rs",
@@ -9062,6 +9123,8 @@
       "raims::models::ErrorResponse",
       "raims::models::FieldError",
       "raims::models::FinancialDocument",
+      "raims::models::ForbiddenError",
+      "raims::models::ForbiddenErrorResponse",
       "raims::models::PaymentLink",
       "raims::models::PaymentLinkDetails",
       "raims::models::PaymentLinkEmailRequestAccepted",

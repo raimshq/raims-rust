@@ -1,10 +1,10 @@
 {
   "repository": "https://github.com/raimshq/openapi",
-  "revision": "2baeeae3fbd0d19bf10afa008ae7c050b5647bcb",
-  "url": "https://raw.githubusercontent.com/raimshq/openapi/2baeeae3fbd0d19bf10afa008ae7c050b5647bcb/latest/openapi.spec3.json",
-  "sha256": "159a93fb2611e79e948afceee261e03b282e1e5007df471e158648061a9cfb8a",
+  "revision": "624ea75ad77456ee88aa13d1ea0794574d359055",
+  "url": "https://raw.githubusercontent.com/raimshq/openapi/624ea75ad77456ee88aa13d1ea0794574d359055/latest/openapi.spec3.json",
+  "sha256": "67a0687f7f69f9908a87ce8c652cd597a10eab676429bd2b1eab1f8ac4ebb476",
   "api_version": "1.0.0",
   "operations": 78,
-  "api_revision": "7615e2d7d0ddb11aa164b26cde300f99f0ec7119",
-  "api_deployment": "48382064457/1"
+  "api_revision": "687ca54c89a9bc0c4024ccfb7e3bbfb10a8215af",
+  "api_deployment": "49723908792/1"
 }

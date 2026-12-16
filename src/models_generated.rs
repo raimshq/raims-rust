@@ -4119,6 +4119,138 @@ impl<'de> serde::Deserialize<'de> for FinancialDocument {
     }
 }
 #[derive(Clone, serde::Serialize)]
+pub struct ForbiddenError {
+    #[serde(default)]
+    pub missing_permissions: Option<Vec<String>>,
+    pub code: String,
+    pub message: String,
+    #[serde(default)]
+    pub details: Option<Vec<FieldError>>,
+    #[serde(default, flatten)]
+    pub extra_fields: BTreeMap<String, serde_json::Value>,
+}
+
+impl std::fmt::Debug for ForbiddenError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("ForbiddenError { .. }")
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ForbiddenError {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct ResponseVisitor;
+        impl<'de> serde::de::Visitor<'de> for ResponseVisitor {
+            type Value = ForbiddenError;
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("a response object")
+            }
+            fn visit_map<M: serde::de::MapAccess<'de>>(
+                self,
+                mut map: M,
+            ) -> Result<Self::Value, M::Error> {
+                let mut field_0: Option<Option<Vec<String>>> = None;
+                let mut field_1: Option<String> = None;
+                let mut field_2: Option<String> = None;
+                let mut field_3: Option<Option<Vec<FieldError>>> = None;
+                let mut extra_fields = BTreeMap::new();
+                while let Some(key) = map.next_key::<String>()? {
+                    match key.as_str() {
+                        "missing_permissions" => {
+                            if field_0.is_some() {
+                                return Err(serde::de::Error::duplicate_field(
+                                    "missing_permissions",
+                                ));
+                            }
+                            field_0 = Some(map.next_value()?);
+                        }
+                        "code" => {
+                            if field_1.is_some() {
+                                return Err(serde::de::Error::duplicate_field("code"));
+                            }
+                            field_1 = Some(map.next_value()?);
+                        }
+                        "message" => {
+                            if field_2.is_some() {
+                                return Err(serde::de::Error::duplicate_field("message"));
+                            }
+                            field_2 = Some(map.next_value()?);
+                        }
+                        "details" => {
+                            if field_3.is_some() {
+                                return Err(serde::de::Error::duplicate_field("details"));
+                            }
+                            field_3 = Some(map.next_value()?);
+                        }
+                        _ => {
+                            extra_fields.insert(key, map.next_value::<serde_json::Value>()?);
+                        }
+                    }
+                }
+                Ok(ForbiddenError {
+                    missing_permissions: field_0.unwrap_or_default(),
+                    code: field_1
+                        .ok_or_else(|| <M::Error as serde::de::Error>::missing_field("code"))?,
+                    message: field_2
+                        .ok_or_else(|| <M::Error as serde::de::Error>::missing_field("message"))?,
+                    details: field_3.unwrap_or_default(),
+                    extra_fields,
+                })
+            }
+        }
+        deserializer.deserialize_map(ResponseVisitor)
+    }
+}
+#[derive(Clone, serde::Serialize)]
+pub struct ForbiddenErrorResponse {
+    pub error: ForbiddenError,
+    #[serde(default, flatten)]
+    pub extra_fields: BTreeMap<String, serde_json::Value>,
+}
+
+impl std::fmt::Debug for ForbiddenErrorResponse {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("ForbiddenErrorResponse { .. }")
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ForbiddenErrorResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct ResponseVisitor;
+        impl<'de> serde::de::Visitor<'de> for ResponseVisitor {
+            type Value = ForbiddenErrorResponse;
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("a response object")
+            }
+            fn visit_map<M: serde::de::MapAccess<'de>>(
+                self,
+                mut map: M,
+            ) -> Result<Self::Value, M::Error> {
+                let mut field_0: Option<ForbiddenError> = None;
+                let mut extra_fields = BTreeMap::new();
+                while let Some(key) = map.next_key::<String>()? {
+                    match key.as_str() {
+                        "error" => {
+                            if field_0.is_some() {
+                                return Err(serde::de::Error::duplicate_field("error"));
+                            }
+                            field_0 = Some(map.next_value()?);
+                        }
+                        _ => {
+                            extra_fields.insert(key, map.next_value::<serde_json::Value>()?);
+                        }
+                    }
+                }
+                Ok(ForbiddenErrorResponse {
+                    error: field_0
+                        .ok_or_else(|| <M::Error as serde::de::Error>::missing_field("error"))?,
+                    extra_fields,
+                })
+            }
+        }
+        deserializer.deserialize_map(ResponseVisitor)
+    }
+}
+#[derive(Clone, serde::Serialize)]
 pub struct PaymentLink {
     pub id: String,
     pub charge_id: String,
