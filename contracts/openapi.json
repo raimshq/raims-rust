@@ -10347,20 +10347,17 @@
               },
               "examples": {
                 "create": {
-                  "summary": "Obter link de uma cobrança",
+                  "summary": "Checkout Pix com retorno ao site",
                   "value": {
-                    "charge_id": "ch_4CnJiWSrsZBoaTg47OcMzD"
-                  }
-                },
-                "configure": {
-                  "summary": "Link com retorno ao site e Pix",
-                  "value": {
-                    "charge_id": "ch_4CnJiWSrsZBoaTg47OcMzD",
-                    "success_redirect_url": "https://loja.example.com/pedido/concluido",
-                    "cancel_redirect_url": "https://loja.example.com/pedido",
+                    "amount_cents": 1990,
+                    "title": "Pedido 123",
+                    "description": "Acesso ao curso online",
+                    "due_date": 1792022400,
+                    "external_reference": "pedido-123",
                     "payment_method_types": [
                       1
-                    ]
+                    ],
+                    "success_redirect_url": "https://loja.example.com/pedido/concluido"
                   }
                 }
               }
@@ -10369,54 +10366,6 @@
         },
         "x-raims-max-body-bytes": 16384,
         "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaymentLink"
-                },
-                "examples": {
-                  "success": {
-                    "summary": "Link da cobrança",
-                    "value": {
-                      "id": "pl_3AbHiWSrsZBoaTg47OcMzC",
-                      "charge_id": "ch_4CnJiWSrsZBoaTg47OcMzD",
-                      "url": "https://checkout.example.com/EXAMPLE_ONLY",
-                      "success_redirect_url": null,
-                      "cancel_redirect_url": null,
-                      "payment_method_types": null,
-                      "created_at": 1791936000,
-                      "updated_at": 1791936000,
-                      "is_active": true
-                    }
-                  }
-                }
-              }
-            },
-            "headers": {
-              "Request-Id": {
-                "$ref": "#/components/headers/RequestId"
-              },
-              "Cache-Control": {
-                "schema": {
-                  "type": "string",
-                  "const": "no-store"
-                }
-              },
-              "Location": {
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/IdempotencyKey"
-              },
-              "Idempotency-Replayed": {
-                "$ref": "#/components/headers/IdempotencyReplayed"
-              }
-            },
-            "description": "Link e configurações atuais."
-          },
           "201": {
             "content": {
               "application/json": {
@@ -10425,14 +10374,16 @@
                 },
                 "examples": {
                   "success": {
-                    "summary": "Link da cobrança",
+                    "summary": "Link aguardando preenchimento no checkout",
                     "value": {
                       "id": "pl_3AbHiWSrsZBoaTg47OcMzC",
-                      "charge_id": "ch_4CnJiWSrsZBoaTg47OcMzD",
+                      "charge_id": null,
                       "url": "https://checkout.example.com/EXAMPLE_ONLY",
                       "success_redirect_url": null,
                       "cancel_redirect_url": null,
-                      "payment_method_types": null,
+                      "payment_method_types": [
+                        1
+                      ],
                       "created_at": 1791936000,
                       "updated_at": 1791936000,
                       "is_active": true
@@ -10463,7 +10414,7 @@
                 "$ref": "#/components/headers/IdempotencyReplayed"
               }
             },
-            "description": "Link criado para a cobrança."
+            "description": "Link criado e aguardando o pagador."
           },
           "400": {
             "content": {
@@ -10472,38 +10423,6 @@
                   "$ref": "#/components/schemas/ErrorResponse"
                 },
                 "examples": {
-                  "missing_charge": {
-                    "summary": "Cobrança não informada",
-                    "value": {
-                      "error": {
-                        "code": "INVALID_FIELDS",
-                        "message": "One or more request fields are invalid.",
-                        "details": [
-                          {
-                            "field": "charge_id",
-                            "code": "REQUIRED",
-                            "message": "charge_id is required."
-                          }
-                        ]
-                      }
-                    }
-                  },
-                  "invalid_charge": {
-                    "summary": "Identificador da cobrança inválido",
-                    "value": {
-                      "error": {
-                        "code": "INVALID_FIELDS",
-                        "message": "One or more request fields are invalid.",
-                        "details": [
-                          {
-                            "field": "charge_id",
-                            "code": "INVALID_CHARGE_IDENTIFIER",
-                            "message": "charge_id must contain a valid public charge ID returned by this API."
-                          }
-                        ]
-                      }
-                    }
-                  },
                   "invalid_url": {
                     "summary": "URL sem HTTPS",
                     "value": {
@@ -10577,6 +10496,22 @@
                         ]
                       }
                     }
+                  },
+                  "missing_amount": {
+                    "summary": "Valor não informado",
+                    "value": {
+                      "error": {
+                        "code": "INVALID_FIELDS",
+                        "message": "One or more request fields are invalid.",
+                        "details": [
+                          {
+                            "field": "amount_cents",
+                            "code": "REQUIRED",
+                            "message": "amount_cents is required."
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               }
@@ -10594,34 +10529,6 @@
           "403": {
             "$ref": "#/components/responses/Forbidden"
           },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "example": {
-                  "error": {
-                    "code": "NOT_FOUND",
-                    "message": "A referenced resource was not found.",
-                    "details": [
-                      {
-                        "field": "charge_id",
-                        "code": "NOT_FOUND",
-                        "message": "The charge specified by charge_id was not found."
-                      }
-                    ]
-                  }
-                }
-              }
-            },
-            "headers": {
-              "Request-Id": {
-                "$ref": "#/components/headers/RequestId"
-              }
-            },
-            "description": "Cobrança não encontrada na empresa e no ambiente autenticado."
-          },
           "409": {
             "content": {
               "application/json": {
@@ -10629,30 +10536,12 @@
                   "$ref": "#/components/schemas/ErrorResponse"
                 },
                 "examples": {
-                  "not_payable": {
-                    "summary": "Cobrança indisponível para configurar link",
-                    "value": {
-                      "error": {
-                        "code": "CHARGE_NOT_PAYABLE_FOR_PAYMENT_LINK",
-                        "message": "The charge has status 4 (paid). To configure a payment link, the charge must have status 0 (created) or 1 (pending) or 2 (authorized) or 3 (processing) and be within its due date."
-                      }
-                    }
-                  },
                   "in_progress": {
                     "summary": "Outra requisição em andamento",
                     "value": {
                       "error": {
                         "code": "REQUEST_IN_PROGRESS",
                         "message": "Another request is in progress. Wait and retry the same request."
-                      }
-                    }
-                  },
-                  "charge_expired": {
-                    "summary": "Vencimento da cobrança ultrapassado",
-                    "value": {
-                      "error": {
-                        "code": "CHARGE_NOT_PAYABLE_FOR_PAYMENT_LINK",
-                        "message": "The charge has status 8 (expired). Its due_date is 1767225600 (Unix seconds UTC). To configure a payment link, the charge must have status 0 (created) or 1 (pending) or 2 (authorized) or 3 (processing) and be within its due date."
                       }
                     }
                   }
@@ -10670,7 +10559,7 @@
                 "$ref": "#/components/headers/RequestId"
               }
             },
-            "description": "A mensagem identifica se o impedimento é o estado da cobrança, seu vencimento ou outra requisição em andamento. Quando o estado impede a ação, informa o estado atual e os aceitos. Consulte a cobrança vinculada antes de tentar novamente."
+            "description": "Outra requisição com a mesma chave de idempotência está em andamento."
           },
           "413": {
             "$ref": "#/components/responses/RequestTooLarge"
@@ -10694,8 +10583,8 @@
         "tags": [
           "Links de pagamentos"
         ],
-        "summary": "Criar ou recuperar um link de pagamento",
-        "description": "Cria o link de uma cobrança existente ou retorna o mesmo link quando ele já existe. Informe charge_id. Um link novo começa ativo; reutilizar um link pausado preserva a pausa. Título, valor, vencimento e cliente vêm da cobrança. Esta requisição não cria outra cobrança, não emite pagamentos e não solicita e-mail."
+        "summary": "Criar link de pagamento",
+        "description": "Cria um checkout com valor e prazo fixos. O pagador informa seus dados no checkout. Cliente e cobrança só são associados após a confirmação. Use a mesma chave de idempotência para repetir a criação."
       },
       "get": {
         "operationId": "ListPaymentLinks",
@@ -10921,7 +10810,7 @@
           "Links de pagamentos"
         ],
         "summary": "Listar links de pagamento",
-        "description": "Lista os links da empresa e do ambiente autenticado, pela ordem decrescente das cobranças vinculadas. Use charge_id para localizar o link de uma cobrança e page.next_after para continuar."
+        "description": "Lista os links da empresa e do ambiente autenticado, do mais recente ao mais antigo. Inclui links aguardando o pagador. Use charge_id para filtrar pela cobrança vinculada."
       }
     },
     "/v1/payment_links/{id}": {
@@ -28070,14 +27959,44 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "charge_id"
+          "amount_cents",
+          "due_date",
+          "title"
         ],
         "properties": {
-          "charge_id": {
+          "amount_cents": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 100,
+            "maximum": 999999999999,
+            "description": "Valor da compra em centavos de real."
+          },
+          "due_date": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Validade do link em segundos Unix UTC."
+          },
+          "title": {
             "type": "string",
-            "pattern": "^ch_[A-Za-z0-9]+$",
-            "maxLength": 100,
-            "description": "Identificador da cobrança existente. O link utiliza o cliente, o valor e o vencimento dessa cobrança."
+            "maxLength": 512,
+            "minLength": 1,
+            "description": "Título mostrado no checkout."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 512,
+            "description": "Descrição opcional da compra."
+          },
+          "external_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120,
+            "description": "Identificador da compra no seu sistema, gravado na cobrança quando o pagador confirma."
           },
           "success_redirect_url": {
             "type": [
@@ -28098,7 +28017,7 @@
                 "maxLength": 2048
               }
             ],
-            "description": "URL HTTPS de retorno após o pagamento confirmado. Omitir, enviar null ou texto vazio preserva a URL existente.",
+            "description": "URL de retorno após pagamento confirmado.",
             "example": "https://loja.example.com/pagamento/concluido"
           },
           "cancel_redirect_url": {
@@ -28120,7 +28039,7 @@
                 "maxLength": 2048
               }
             ],
-            "description": "URL HTTPS para voltar ao seu site. Esse retorno não cancela a cobrança. Omitir, enviar null ou texto vazio preserva a URL existente.",
+            "description": "URL para voltar ao site. Voltar ao site preserva o link e a cobrança.",
             "example": "https://loja.example.com/carrinho"
           },
           "payment_method_types": {
@@ -28142,7 +28061,7 @@
             "minItems": 1,
             "maxItems": 2,
             "uniqueItems": true,
-            "description": "Meios permitidos no link. Omitir preserva a configuração; null remove a configuração própria. Uma lista limita os meios do checkout e não amplia os permitidos pela cobrança.",
+            "description": "Meios aceitos no checkout. O padrão é Pix.",
             "example": [
               1,
               2
@@ -28171,14 +28090,17 @@
             "description": "Identificador público do link de pagamento."
           },
           "charge_id": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "pattern": "^ch_[A-Za-z0-9]+$",
-            "description": "Identificador da cobrança vinculada. Consulte a cobrança para obter seus dados financeiros."
+            "description": "Identificador da cobrança. Retorna null enquanto o link aguarda o pagador."
           },
           "url": {
             "type": "string",
             "format": "uri",
-            "description": "URL do checkout dessa cobrança. Repetir a criação reutiliza o mesmo link."
+            "description": "URL do checkout hospedado. Permanece a mesma após a criação da cobrança."
           },
           "success_redirect_url": {
             "type": [
@@ -28282,14 +28204,17 @@
             "description": "Identificador público do link de pagamento."
           },
           "charge_id": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "pattern": "^ch_[A-Za-z0-9]+$",
-            "description": "Identificador da cobrança vinculada. Consulte a cobrança para obter seus dados financeiros."
+            "description": "Identificador da cobrança. Retorna null enquanto o link aguarda o pagador."
           },
           "url": {
             "type": "string",
             "format": "uri",
-            "description": "URL do checkout dessa cobrança. Repetir a criação reutiliza o mesmo link."
+            "description": "URL do checkout hospedado. Permanece a mesma após a criação da cobrança."
           },
           "success_redirect_url": {
             "type": [

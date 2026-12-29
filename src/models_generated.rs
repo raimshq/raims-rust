@@ -4253,7 +4253,8 @@ impl<'de> serde::Deserialize<'de> for ForbiddenErrorResponse {
 #[derive(Clone, serde::Serialize)]
 pub struct PaymentLink {
     pub id: String,
-    pub charge_id: String,
+    #[serde(default)]
+    pub charge_id: Option<String>,
     pub url: String,
     #[serde(default)]
     pub success_redirect_url: Option<String>,
@@ -4287,7 +4288,7 @@ impl<'de> serde::Deserialize<'de> for PaymentLink {
                 mut map: M,
             ) -> Result<Self::Value, M::Error> {
                 let mut field_0: Option<String> = None;
-                let mut field_1: Option<String> = None;
+                let mut field_1: Option<Option<String>> = None;
                 let mut field_2: Option<String> = None;
                 let mut field_3: Option<Option<String>> = None;
                 let mut field_4: Option<Option<String>> = None;
@@ -4366,9 +4367,7 @@ impl<'de> serde::Deserialize<'de> for PaymentLink {
                 Ok(PaymentLink {
                     id: field_0
                         .ok_or_else(|| <M::Error as serde::de::Error>::missing_field("id"))?,
-                    charge_id: field_1.ok_or_else(|| {
-                        <M::Error as serde::de::Error>::missing_field("charge_id")
-                    })?,
+                    charge_id: field_1.unwrap_or_default(),
                     url: field_2
                         .ok_or_else(|| <M::Error as serde::de::Error>::missing_field("url"))?,
                     success_redirect_url: field_3.unwrap_or_default(),
@@ -4393,7 +4392,8 @@ impl<'de> serde::Deserialize<'de> for PaymentLink {
 #[derive(Clone, serde::Serialize)]
 pub struct PaymentLinkDetails {
     pub id: String,
-    pub charge_id: String,
+    #[serde(default)]
+    pub charge_id: Option<String>,
     pub url: String,
     #[serde(default)]
     pub success_redirect_url: Option<String>,
@@ -4431,7 +4431,7 @@ impl<'de> serde::Deserialize<'de> for PaymentLinkDetails {
                 mut map: M,
             ) -> Result<Self::Value, M::Error> {
                 let mut field_0: Option<String> = None;
-                let mut field_1: Option<String> = None;
+                let mut field_1: Option<Option<String>> = None;
                 let mut field_2: Option<String> = None;
                 let mut field_3: Option<Option<String>> = None;
                 let mut field_4: Option<Option<String>> = None;
@@ -4535,9 +4535,7 @@ impl<'de> serde::Deserialize<'de> for PaymentLinkDetails {
                 Ok(PaymentLinkDetails {
                     id: field_0
                         .ok_or_else(|| <M::Error as serde::de::Error>::missing_field("id"))?,
-                    charge_id: field_1.ok_or_else(|| {
-                        <M::Error as serde::de::Error>::missing_field("charge_id")
-                    })?,
+                    charge_id: field_1.unwrap_or_default(),
                     url: field_2
                         .ok_or_else(|| <M::Error as serde::de::Error>::missing_field("url"))?,
                     success_redirect_url: field_3.unwrap_or_default(),

@@ -324,7 +324,11 @@
       "kind": "struct",
       "declaration": "# [ derive ( Clone , Default , serde :: Serialize , serde :: Deserialize ) ] pub struct CreatePaymentLinkParams",
       "fields": [
-        "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub charge_id : Optional < String >",
+        "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub amount_cents : Optional < i64 >",
+        "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub due_date : Optional < i64 >",
+        "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub title : Optional < String >",
+        "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub description : Optional < String >",
+        "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub external_reference : Optional < String >",
         "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub success_redirect_url : Optional < String >",
         "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub cancel_redirect_url : Optional < String >",
         "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub payment_method_types : Optional < Vec < i64 > >"
@@ -335,7 +339,11 @@
       "kind": "struct",
       "declaration": "# [ derive ( Clone , Default , serde :: Serialize , serde :: Deserialize ) ] pub struct CreatePaymentLinkRequest",
       "fields": [
-        "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub charge_id : Optional < String >",
+        "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub amount_cents : Optional < i64 >",
+        "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub due_date : Optional < i64 >",
+        "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub title : Optional < String >",
+        "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub description : Optional < String >",
+        "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub external_reference : Optional < String >",
         "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub success_redirect_url : Optional < String >",
         "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub cancel_redirect_url : Optional < String >",
         "# [ serde ( default , skip_serializing_if = \"Optional::is_unset\" ) ] pub payment_method_types : Optional < Vec < i64 > >"
@@ -1473,7 +1481,7 @@
       "declaration": "# [ derive ( Clone , serde :: Serialize ) ] pub struct PaymentLink",
       "fields": [
         "pub id : String",
-        "pub charge_id : String",
+        "# [ serde ( default ) ] pub charge_id : Option < String >",
         "pub url : String",
         "# [ serde ( default ) ] pub success_redirect_url : Option < String >",
         "# [ serde ( default ) ] pub cancel_redirect_url : Option < String >",
@@ -1490,7 +1498,7 @@
       "declaration": "# [ derive ( Clone , serde :: Serialize ) ] pub struct PaymentLinkDetails",
       "fields": [
         "pub id : String",
-        "pub charge_id : String",
+        "# [ serde ( default ) ] pub charge_id : Option < String >",
         "pub url : String",
         "# [ serde ( default ) ] pub success_redirect_url : Option < String >",
         "# [ serde ( default ) ] pub cancel_redirect_url : Option < String >",
