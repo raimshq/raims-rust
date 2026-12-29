@@ -263,6 +263,24 @@
     "Recuperar uma entrega": "Retrieve a delivery",
     "Recuperar uma tentativa": "Retrieve an attempt",
     "Reenviar um evento": "Resend an event",
-    "Reenviar várias entregas": "Resend multiple deliveries"
+    "Reenviar várias entregas": "Resend multiple deliveries",
+    "Checkout Pix com retorno ao site": "Pix checkout with a return URL",
+    "Cria um checkout com valor e prazo fixos. O pagador informa seus dados no checkout. Cliente e cobrança só são associados após a confirmação. Use a mesma chave de idempotência para repetir a criação.": "Creates a checkout with a fixed amount and due date. The payer provides their details at checkout. The customer and charge are linked after confirmation. Reuse the same idempotency key to retry the creation.",
+    "Criar link de pagamento": "Create a payment link",
+    "Descrição opcional da compra.": "Optional purchase description.",
+    "Identificador da cobrança. Retorna null enquanto o link aguarda o pagador.": "Charge identifier. Returns null while the link is awaiting the payer.",
+    "Identificador da compra no seu sistema, gravado na cobrança quando o pagador confirma.": "Purchase identifier in your system, saved on the charge when the payer confirms.",
+    "Link aguardando preenchimento no checkout": "Link awaiting the payer’s details",
+    "Link criado e aguardando o pagador.": "The link was created and is awaiting the payer.",
+    "Lista os links da empresa e do ambiente autenticado, do mais recente ao mais antigo. Inclui links aguardando o pagador. Use charge_id para filtrar pela cobrança vinculada.": "Lists links for the authenticated company and environment, newest first. Includes links awaiting the payer. Use charge_id to filter by associated charge.",
+    "Meios aceitos no checkout. O padrão é Pix.": "Payment methods accepted at checkout. Defaults to Pix.",
+    "Outra requisição com a mesma chave de idempotência está em andamento.": "Another request with the same idempotency key is in progress.",
+    "Título mostrado no checkout.": "Title displayed at checkout.",
+    "URL de retorno após pagamento confirmado.": "Return URL after payment is confirmed.",
+    "URL do checkout hospedado. Permanece a mesma após a criação da cobrança.": "Hosted checkout URL. The URL stays the same after the charge is created.",
+    "URL para voltar ao site. Voltar ao site preserva o link e a cobrança.": "URL to return to the site. Returning to the site preserves the link and charge.",
+    "Validade do link em segundos Unix UTC.": "Link expiration as a Unix timestamp in UTC seconds.",
+    "Valor da compra em centavos de real.": "Purchase amount in Brazilian centavos.",
+    "Valor não informado": "Amount not provided"
   }
 }

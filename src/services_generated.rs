@@ -752,7 +752,7 @@ pub struct PaymentLinksService<'a> {
     client: &'a RaimsClient,
 }
 impl PaymentLinksService<'_> {
-    /// Create or retrieve a payment link.
+    /// Create a payment link.
     pub async fn create(
         &self,
         params: &params::CreatePaymentLinkParams,
@@ -760,7 +760,7 @@ impl PaymentLinksService<'_> {
         self.create_with_options(params, &RequestOptions::default())
             .await
     }
-    /// Create or retrieve a payment link, using explicit request options.
+    /// Create a payment link, using explicit request options.
     pub async fn create_with_options(
         &self,
         params: &params::CreatePaymentLinkParams,

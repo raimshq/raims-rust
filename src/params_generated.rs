@@ -130,7 +130,15 @@ impl std::fmt::Debug for CreateCustomerRequest {
 #[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct CreatePaymentLinkRequest {
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
-    pub charge_id: Optional<String>,
+    pub amount_cents: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub due_date: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub title: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub description: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub external_reference: Optional<String>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub success_redirect_url: Optional<String>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
@@ -780,7 +788,15 @@ impl std::fmt::Debug for ListDisputesParams {
 #[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct CreatePaymentLinkParams {
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
-    pub charge_id: Optional<String>,
+    pub amount_cents: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub due_date: Optional<i64>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub title: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub description: Optional<String>,
+    #[serde(default, skip_serializing_if = "Optional::is_unset")]
+    pub external_reference: Optional<String>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub success_redirect_url: Optional<String>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
