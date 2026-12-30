@@ -630,6 +630,159 @@ impl<'de> serde::Deserialize<'de> for BalanceForecast {
     }
 }
 #[derive(Clone, serde::Serialize)]
+pub struct BoletoLimits {
+    #[serde(default)]
+    pub limits: Option<BoletoMonthLimits>,
+    #[serde(default, flatten)]
+    pub extra_fields: BTreeMap<String, serde_json::Value>,
+}
+
+impl std::fmt::Debug for BoletoLimits {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("BoletoLimits { .. }")
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for BoletoLimits {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct ResponseVisitor;
+        impl<'de> serde::de::Visitor<'de> for ResponseVisitor {
+            type Value = BoletoLimits;
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("a response object")
+            }
+            fn visit_map<M: serde::de::MapAccess<'de>>(
+                self,
+                mut map: M,
+            ) -> Result<Self::Value, M::Error> {
+                let mut field_0: Option<Option<BoletoMonthLimits>> = None;
+                let mut extra_fields = BTreeMap::new();
+                while let Some(key) = map.next_key::<String>()? {
+                    match key.as_str() {
+                        "limits" => {
+                            if field_0.is_some() {
+                                return Err(serde::de::Error::duplicate_field("limits"));
+                            }
+                            field_0 = Some(map.next_value()?);
+                        }
+                        _ => {
+                            extra_fields.insert(key, map.next_value::<serde_json::Value>()?);
+                        }
+                    }
+                }
+                Ok(BoletoLimits {
+                    limits: field_0.unwrap_or_default(),
+                    extra_fields,
+                })
+            }
+        }
+        deserializer.deserialize_map(ResponseVisitor)
+    }
+}
+#[derive(Clone, serde::Serialize)]
+pub struct BoletoMonthLimits {
+    pub month: String,
+    pub monthly_limit: i64,
+    pub reserved: i64,
+    pub consumed: i64,
+    pub remaining: i64,
+    pub period_ends_at: i64,
+    #[serde(default, flatten)]
+    pub extra_fields: BTreeMap<String, serde_json::Value>,
+}
+
+impl std::fmt::Debug for BoletoMonthLimits {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("BoletoMonthLimits { .. }")
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for BoletoMonthLimits {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct ResponseVisitor;
+        impl<'de> serde::de::Visitor<'de> for ResponseVisitor {
+            type Value = BoletoMonthLimits;
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("a response object")
+            }
+            fn visit_map<M: serde::de::MapAccess<'de>>(
+                self,
+                mut map: M,
+            ) -> Result<Self::Value, M::Error> {
+                let mut field_0: Option<String> = None;
+                let mut field_1: Option<i64> = None;
+                let mut field_2: Option<i64> = None;
+                let mut field_3: Option<i64> = None;
+                let mut field_4: Option<i64> = None;
+                let mut field_5: Option<i64> = None;
+                let mut extra_fields = BTreeMap::new();
+                while let Some(key) = map.next_key::<String>()? {
+                    match key.as_str() {
+                        "month" => {
+                            if field_0.is_some() {
+                                return Err(serde::de::Error::duplicate_field("month"));
+                            }
+                            field_0 = Some(map.next_value()?);
+                        }
+                        "monthly_limit" => {
+                            if field_1.is_some() {
+                                return Err(serde::de::Error::duplicate_field("monthly_limit"));
+                            }
+                            field_1 = Some(map.next_value()?);
+                        }
+                        "reserved" => {
+                            if field_2.is_some() {
+                                return Err(serde::de::Error::duplicate_field("reserved"));
+                            }
+                            field_2 = Some(map.next_value()?);
+                        }
+                        "consumed" => {
+                            if field_3.is_some() {
+                                return Err(serde::de::Error::duplicate_field("consumed"));
+                            }
+                            field_3 = Some(map.next_value()?);
+                        }
+                        "remaining" => {
+                            if field_4.is_some() {
+                                return Err(serde::de::Error::duplicate_field("remaining"));
+                            }
+                            field_4 = Some(map.next_value()?);
+                        }
+                        "period_ends_at" => {
+                            if field_5.is_some() {
+                                return Err(serde::de::Error::duplicate_field("period_ends_at"));
+                            }
+                            field_5 = Some(map.next_value()?);
+                        }
+                        _ => {
+                            extra_fields.insert(key, map.next_value::<serde_json::Value>()?);
+                        }
+                    }
+                }
+                Ok(BoletoMonthLimits {
+                    month: field_0
+                        .ok_or_else(|| <M::Error as serde::de::Error>::missing_field("month"))?,
+                    monthly_limit: field_1.ok_or_else(|| {
+                        <M::Error as serde::de::Error>::missing_field("monthly_limit")
+                    })?,
+                    reserved: field_2
+                        .ok_or_else(|| <M::Error as serde::de::Error>::missing_field("reserved"))?,
+                    consumed: field_3
+                        .ok_or_else(|| <M::Error as serde::de::Error>::missing_field("consumed"))?,
+                    remaining: field_4.ok_or_else(|| {
+                        <M::Error as serde::de::Error>::missing_field("remaining")
+                    })?,
+                    period_ends_at: field_5.ok_or_else(|| {
+                        <M::Error as serde::de::Error>::missing_field("period_ends_at")
+                    })?,
+                    extra_fields,
+                })
+            }
+        }
+        deserializer.deserialize_map(ResponseVisitor)
+    }
+}
+#[derive(Clone, serde::Serialize)]
 pub struct Charge {
     pub id: String,
     pub customer_id: String,

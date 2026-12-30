@@ -435,6 +435,20 @@ impl ChargesService<'_> {
             )
             .await
     }
+    /// Get the monthly boleto issuance limit.
+    pub async fn retrieve_boleto_limits(&self) -> Result<ApiResponse<models::BoletoLimits>, Error> {
+        self.retrieve_boleto_limits_with_options(&RequestOptions::default())
+            .await
+    }
+    /// Get the monthly boleto issuance limit, using explicit request options.
+    pub async fn retrieve_boleto_limits_with_options(
+        &self,
+        options: &RequestOptions,
+    ) -> Result<ApiResponse<models::BoletoLimits>, Error> {
+        self.client
+            .request("GetBoletoLimits", &[], &serde_json::json!({}), options)
+            .await
+    }
     /// Request a refund.
     pub async fn create_refund(
         &self,

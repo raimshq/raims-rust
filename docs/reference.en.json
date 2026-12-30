@@ -281,6 +281,19 @@
     "URL para voltar ao site. Voltar ao site preserva o link e a cobrança.": "URL to return to the site. Returning to the site preserves the link and charge.",
     "Validade do link em segundos Unix UTC.": "Link expiration as a Unix timestamp in UTC seconds.",
     "Valor da compra em centavos de real.": "Purchase amount in Brazilian centavos.",
-    "Valor não informado": "Amount not provided"
+    "Valor não informado": "Amount not provided",
+    "Consultar cota mensal de boleto": "Get the monthly boleto issuance limit",
+    "Consulte a cota de emissão da empresa autenticada. Em Produção, a competência acompanha o mês civil de São Paulo. A consulta não reserva uma vaga. No Sandbox, limits é null.": "Get the authenticated company’s issuance quota. In Production, the period follows the São Paulo calendar month. This request does not reserve an issuance slot. In Sandbox, limits is null.",
+    "Cota mensal de emissão de boleto no ambiente autenticado.": "Monthly boleto issuance quota for the authenticated environment.",
+    "Cota de Produção. No Sandbox, o valor é null.": "Production quota. In Sandbox, the value is null.",
+    "Competência civil de São Paulo, no formato AAAA-MM.": "São Paulo calendar month in YYYY-MM format.",
+    "Limite vigente para a empresa na competência.": "Company limit for the current period.",
+    "Vagas reservadas por emissões em andamento.": "Slots reserved for issuances in progress.",
+    "Vagas já consumidas por emissões.": "Slots already used by issuances.",
+    "Vagas disponíveis no instante da consulta, descontando reservas e emissões.": "Slots remaining at the time of the request after subtracting reservations and issuances.",
+    "Fim exclusivo da competência em segundos Unix UTC.": "Exclusive end of the period in UTC Unix seconds.",
+    "A cota da empresa não deve ser armazenada em cache.": "Do not cache the company quota.",
+    "Cota em Produção": "Production quota",
+    "Emissão simulada no Sandbox": "Simulated issuance in Sandbox"
   }
 }

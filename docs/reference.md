@@ -24,6 +24,7 @@ Generated from the public contract pinned in `contracts/source.json`.
 | `charges().retrieve_payment` | `GET /v1/charges/{id}/payment` | - | `PaymentReceipt` |
 | `charges().retrieve_receipt` | `GET /v1/charges/{id}/receipt` | - | `FinancialDocument` |
 | `charges().retrieve_boleto` | `GET /v1/charges/{id}/boleto` | - | `FinancialDocument` |
+| `charges().retrieve_boleto_limits` | `GET /v1/charges/boleto/limits` | - | `BoletoLimits` |
 | `charges().create_refund` | `POST /v1/charges/{id}/refunds` | [`CreateRefundParams`](#createrefundparams) | `Refund` |
 | `charges().list_refunds` | `GET /v1/charges/{id}/refunds` | [`ListChargeRefundsParams`](#listchargerefundsparams) | `RefundListResponse` |
 | `charges().retrieve_refund_eligibility` | `GET /v1/charges/{id}/refund_eligibility` | - | `RefundEligibility` |
