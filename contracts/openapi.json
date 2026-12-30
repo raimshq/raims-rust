@@ -6352,6 +6352,99 @@
         "description": "Consulta os valores total, bloqueado e disponível na empresa e no ambiente autenticado. Os valores são expressos em centavos de real. O saldo disponível considera os bloqueios e não confirma a autorização de um saque ou estorno."
       }
     },
+    "/v1/charges/boleto/limits": {
+      "get": {
+        "operationId": "GetBoletoLimits",
+        "x-raims-api-key-permission": {
+          "code": "charges_read",
+          "resource": "charges",
+          "access": "read"
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "ApplicationOAuth": [
+              "raims:api"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OAuthEnvironment"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoletoLimits"
+                },
+                "examples": {
+                  "production": {
+                    "summary": "Cota em Produção",
+                    "value": {
+                      "limits": {
+                        "month": "2026-12",
+                        "monthly_limit": 100,
+                        "reserved": 2,
+                        "consumed": 8,
+                        "remaining": 90,
+                        "period_ends_at": 1798772400
+                      }
+                    }
+                  },
+                  "sandbox": {
+                    "summary": "Emissão simulada no Sandbox",
+                    "value": {
+                      "limits": null
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                },
+                "description": "A cota da empresa não deve ser armazenada em cache."
+              }
+            },
+            "description": "Cota mensal de emissão de boleto no ambiente autenticado."
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidAuthenticationEnvironment"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/StoreUnavailable"
+          }
+        },
+        "tags": [
+          "Cobranças"
+        ],
+        "summary": "Consultar cota mensal de boleto",
+        "description": "Consulte a cota de emissão da empresa autenticada. Em Produção, a competência acompanha o mês civil de São Paulo. A consulta não reserva uma vaga. No Sandbox, limits é null."
+      }
+    },
     "/v1/charges/{id}/payment": {
       "get": {
         "operationId": "GetChargePayment",
@@ -27068,6 +27161,26 @@
         },
         "description": "Valores atuais da conta, separados entre total, bloqueado e disponível."
       },
+      "BoletoLimits": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "limits"
+        ],
+        "properties": {
+          "limits": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BoletoMonthLimits"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Cota de Produção. No Sandbox, o valor é null."
+          }
+        }
+      },
       "PaymentReceipt": {
         "type": "object",
         "additionalProperties": false,
@@ -30935,6 +31048,51 @@
           }
         },
         "description": "Componentes da tarifa vigente. As parcelas percentual e fixa podem coexistir. Quando as duas são zero ou null, o plano é isento da taxa de processamento e os limites retornam null."
+      },
+      "BoletoMonthLimits": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "month",
+          "monthly_limit",
+          "reserved",
+          "consumed",
+          "remaining",
+          "period_ends_at"
+        ],
+        "properties": {
+          "month": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+            "description": "Competência civil de São Paulo, no formato AAAA-MM."
+          },
+          "monthly_limit": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Limite vigente para a empresa na competência."
+          },
+          "reserved": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Vagas reservadas por emissões em andamento."
+          },
+          "consumed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Vagas já consumidas por emissões."
+          },
+          "remaining": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Vagas disponíveis no instante da consulta, descontando reservas e emissões."
+          },
+          "period_ends_at": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Fim exclusivo da competência em segundos Unix UTC."
+          }
+        }
       },
       "ReceiptParty": {
         "type": "object",

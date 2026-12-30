@@ -12,7 +12,7 @@ concurrency:
 env:
   PYTHONDONTWRITEBYTECODE: '1'
   PYTHONOPTIMIZE: '0'
-  RAIMS_RUST_TOOLKIT_REF: e3211894a0ccc4e4858439e15e16ac0de44e332a
+  RAIMS_RUST_TOOLKIT_REF: 123d0d8139d63bdcc88d2bebbad8073e98d9382e
 jobs:
   validateRelease:
     name: validateRelease

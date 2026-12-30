@@ -1,13 +1,13 @@
 {
   "source": {
     "repository": "https://github.com/raimshq/openapi",
-    "revision": "27cb63780cb6d651f7c1cb7c6af3cf2daf4b6ee7",
-    "url": "https://raw.githubusercontent.com/raimshq/openapi/27cb63780cb6d651f7c1cb7c6af3cf2daf4b6ee7/latest/openapi.spec3.json",
-    "sha256": "b817c33774059668359a94e33c5dfd3a0ba2fd57d475001eb51e2d6ebe32227f",
+    "revision": "22624928e7b604dfaf5784b44cd7e586c11fc3f8",
+    "url": "https://raw.githubusercontent.com/raimshq/openapi/22624928e7b604dfaf5784b44cd7e586c11fc3f8/latest/openapi.spec3.json",
+    "sha256": "e51a593d096ae1c950fd99d5902858913f8115502cd1b99150f8c0271e55d000",
     "api_version": "1.0.0",
-    "operations": 78,
-    "api_revision": "be2e186d4ceff42e8bd45e60f170796e33348cb8",
-    "api_deployment": "20261229160725/2"
+    "operations": 79,
+    "api_revision": "fc35be0f0b425006e1eae41da622264d334302b0",
+    "api_deployment": "20261229193323/1"
   },
   "services": {
     "accounts": {
@@ -33,6 +33,7 @@
       "retrieve_payment": "GetChargePayment",
       "retrieve_receipt": "GetChargeReceipt",
       "retrieve_boleto": "GetChargeBoleto",
+      "retrieve_boleto_limits": "GetBoletoLimits",
       "create_refund": "CreateRefund",
       "list_refunds": "ListChargeRefunds",
       "retrieve_refund_eligibility": "GetRefundEligibility",
@@ -930,6 +931,30 @@
       },
       "paginated": false,
       "summary": "Recuperar saldo atual"
+    },
+    "GetBoletoLimits": {
+      "id": "GetBoletoLimits",
+      "method": "GET",
+      "path": "/v1/charges/boleto/limits",
+      "pathParams": [],
+      "pathSchemas": {},
+      "query": {},
+      "body": false,
+      "body_required": false,
+      "params_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "idempotency": false,
+      "maxBodyBytes": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/schemas/BoletoLimits"
+        }
+      },
+      "paginated": false,
+      "summary": "Consultar cota mensal de boleto"
     },
     "GetChargePayment": {
       "id": "GetChargePayment",
@@ -7946,6 +7971,25 @@
         }
       }
     },
+    "BoletoLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "limits"
+      ],
+      "properties": {
+        "limits": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/BoletoMonthLimits"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
     "PaymentReceipt": {
       "type": "object",
       "additionalProperties": false,
@@ -11303,6 +11347,45 @@
             "null"
           ],
           "format": "int64"
+        }
+      }
+    },
+    "BoletoMonthLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "month",
+        "monthly_limit",
+        "reserved",
+        "consumed",
+        "remaining",
+        "period_ends_at"
+      ],
+      "properties": {
+        "month": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+        },
+        "monthly_limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reserved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "consumed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "remaining": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "period_ends_at": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 0
         }
       }
     },
